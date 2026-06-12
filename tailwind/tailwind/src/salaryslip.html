@@ -1,0 +1,1484 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>Cryptoon :: Salaryslip</title>
+          <link rel="icon" href="assets/images/crypton.png" type="image/x-icon">
+          <link rel="stylesheet" href="assets/css/style.min.css">
+          <link rel="stylesheet" href="assets/css/tailwind.css">
+          <!-- <link rel="stylesheet" href="assets/css/data-table-all.css"> -->
+     </head>
+     <body class="dark scroll-smooth focus:scroll-auto no-scrollbar">
+          <!-- component -->
+          <div x-data="setup()" @resize.window="watchScreen()">
+               <main class="flex  antialiased text-gray-900 bg-white dark:bg-gray-800  dark:text-gray-50 min-h-lvh">
+                 <!-- Sidebar -->
+                 <aside style="z-index: 200;" class="flex flex-shrink-0 transition-all fixed  h-dvh">
+                    <div x-show="isSidebarOpen" @click="isSidebarOpen = false" class="fixed inset-0 z-10 bg-black bg-opacity-50 lg:hidden"></div>
+                    <div x-show="isSidebarOpen" class="fixed inset-y-0 z-10 w-16 bg-white dark:bg-gray-800"></div>
+                    <!-- Left mini bar -->
+                    <nav aria-label="Options" class="z-20 flex-col items-center flex-shrink-0 hidden w-16 py-4 bg-white dark:bg-gray-800  border-r-2 border-indigo-100 shadow-md sm:flex ltr:rounded-tr-3xl rtl:rounded-tl-3xl ltr:rounded-br-3xl rtl:rounded-bl-3xl scroll-smooth focus:scroll-auto no-scrollbar">
+                         <!-- Logo -->
+                         <div class="flex-shrink-0 py-4">
+                              <a href="index.html" title="go to home page">
+                                   <p class=" text-lg font-extrabold text-gray-900 dark:text-white md:text-xl lg:text-3xl flex m-0 p-0">
+                                        <span class="text-transparent bg-clip-text bg-gradient-to-r to-gray-700 dark:to-white from-gray-700 dark:from-white  me-2">
+                                             <i class="fa-brands fa-gg-circle text-3xl"></i>
+                                        </span>
+                                   </p>
+                              </a>
+                         </div>
+                         <div class="flex flex-col items-center flex-1 p-2 space-y-4">
+                              <!-- Menu button -->
+                              <button @click="(isSidebarOpen &amp;&amp; currentSidebarTab == 'linksTab') ? isSidebarOpen = false : isSidebarOpen = true; currentSidebarTab = 'linksTab'" class="p-2 transition-colors rounded-lg shadow-md hover:bg-primary hover:text-white focus:outline-none focus:ring focus:ring-primary focus:ring-offset-white focus:ring-offset-2 " :class="(isSidebarOpen &amp;&amp; currentSidebarTab == 'linksTab') ? 'text-white bg-primary' : 'text-gray-500 dark:text-gray-100 bg-white  dark:bg-gray-800'" title="main menu">
+                                   <span class="sr-only">Toggle sidebar</span>
+                                   <svg aria-hidden="true" class="w-6 h-6 " xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path>
+                                   </svg>
+                              </button>
+                              <!-- Messages button -->
+                              <button @click="(isSidebarOpen &amp;&amp; currentSidebarTab == 'messagesTab') ? isSidebarOpen = false : isSidebarOpen = true; currentSidebarTab = 'messagesTab'" class="p-2 transition-colors rounded-lg shadow-md hover:bg-primary hover:text-white focus:outline-none focus:ring focus:ring-primary focus:ring-offset-white focus:ring-offset-2" :class="(isSidebarOpen &amp;&amp; currentSidebarTab == 'messagesTab') ? 'text-white bg-primary' : 'text-gray-500 dark:text-gray-100 bg-white dark:bg-gray-800'" title="download app">
+                                   <span class="sr-only">Toggle message panel</span>
+                                   <svg aria-hidden="true" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                        <g id="SVGRepo_iconCarrier">
+                                             <path d="M19 3.32001H16C14.8954 3.32001 14 4.21544 14 5.32001V8.32001C14 9.42458 14.8954 10.32 16 10.32H19C20.1046 10.32 21 9.42458 21 8.32001V5.32001C21 4.21544 20.1046 3.32001 19 3.32001Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                             <path d="M8 3.32001H5C3.89543 3.32001 3 4.21544 3 5.32001V8.32001C3 9.42458 3.89543 10.32 5 10.32H8C9.10457 10.32 10 9.42458 10 8.32001V5.32001C10 4.21544 9.10457 3.32001 8 3.32001Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                             <path d="M19 14.32H16C14.8954 14.32 14 15.2154 14 16.32V19.32C14 20.4246 14.8954 21.32 16 21.32H19C20.1046 21.32 21 20.4246 21 19.32V16.32C21 15.2154 20.1046 14.32 19 14.32Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                             <path d="M8 14.32H5C3.89543 14.32 3 15.2154 3 16.32V19.32C3 20.4246 3.89543 21.32 5 21.32H8C9.10457 21.32 10 20.4246 10 19.32V16.32C10 15.2154 9.10457 14.32 8 14.32Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        </g>
+                                   </svg>
+                              </button>
+                              <!-- Notifications button -->
+                              <button @click="(isSidebarOpen &amp;&amp; currentSidebarTab == 'notificationsTab') ? isSidebarOpen = false : isSidebarOpen = true; currentSidebarTab = 'notificationsTab'" class="p-2 transition-colors rounded-lg shadow-md hover:bg-primary hover:text-white focus:outline-none focus:ring focus:ring-primary focus:ring-offset-white focus:ring-offset-2" :class="(isSidebarOpen &amp;&amp; currentSidebarTab == 'notificationsTab') ? 'text-white bg-primary' : 'text-gray-500 dark:text-gray-100 bg-white dark:bg-gray-800'" title="notifications">
+                                   <span class="sr-only">Toggle notifications panel</span>
+                                   <svg aria-hidden="true" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                                   </svg>
+                              </button>
+                         </div>
+                         <!-- User avatar -->
+                         <div class="relative flex items-center flex-shrink-0 p-2 menu-list user-menu" x-data="{ isOpen: false }">
+                              <button @click="isOpen = !isOpen; $nextTick(() => {isOpen ? $refs.userMenu.focus() : null})" class="transition-opacity rounded-lg opacity-80 hover:opacity-100 focus:outline-none  flex justify-center items-center">
+                                   <img class="w-12 h-12 m-2 rounded-full shadow-md" src="assets/images/xs/avatar1.jpg" alt="profile pic">
+                                   <span class="sr-only">User menu</span>
+                              </button>
+                              <div style="display: none;" x-show="isOpen" @click.away="isOpen = false" @keydown.escape="isOpen = false" x-ref="userMenu" tabindex="-1" class="absolute w-64 py-1 mt-2 ltr:origin-bottom-left rtl:origin-bottom-right bg-white dark:bg-gray-700 rounded-md shadow-lg ltr:left-10 rtl:right-10 bottom-14 focus:outline-none px-4" role="menu" aria-orientation="vertical" aria-label="user menu">
+                                   <ul class="max-w-md divide-y divide-gray-200 dark:divide-gray-600 menu-list user-menu">
+                                        <li class="py-3 ">
+                                             <a href="email:Johnquinn@gmail.com" title="Johnquinn@gmail.com" class="flex items-center space-x-4 rtl:space-x-reverse group">
+                                                  <div class="flex-shrink-0">
+                                                       <img class="w-8 h-8 rounded-full bg-gradient-to-tr from-primary-300 via-primary-400 to-primary-500" src="assets/images/xs/avatar16.jpg" alt="Neil image">
+                                                  </div>
+                                                  <div class="flex-1 min-w-0">
+                                                       <p class="text-sm font-medium text-gray-900 truncate dark:text-white ">John Quinn</p>
+                                                       <span class="text-sm text-gray-500 dark:text-gray-100 truncate  group-hover:text-primary">Johnquinn@gmail.com</span>
+                                                  </div>
+                                             </a>
+                                        </li>
+                                        <li class="py-3 ">
+                                             <a href="profile-pages.html" title="Profile" class="flex items-center space-x-4 rtl:space-x-reverse group">
+                                                  <div class="flex-shrink-0">
+                                                       <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 38 38" class=" w-8 h-8 fill-gray-800 dark:fill-white">
+                                                            <path xmlns="http://www.w3.org/2000/svg" d="M36.15,38H1.85l0.16-1.14c0.92-6.471,3.33-7.46,6.65-8.83c0.43-0.17,0.87-0.36,1.34-0.561  c0.19-0.08,0.38-0.17,0.58-0.26c1.32-0.61,2.14-1.05,2.64-1.45c0.18,0.48,0.47,1.13,0.93,1.78C15.03,28.78,16.53,30,19,30  c2.47,0,3.97-1.22,4.85-2.46c0.46-0.65,0.75-1.3,0.931-1.78c0.5,0.4,1.319,0.84,2.64,1.45c0.2,0.09,0.39,0.17,0.58,0.26  c0.47,0.2,0.91,0.391,1.34,0.561c3.32,1.37,5.73,2.359,6.65,8.83L36.15,38z M20,13v4h-2v-4H20z" style="fill:var(--primary-color);" data-st="fill:var(--chart-color4);"></path>
+                                                            <path xmlns="http://www.w3.org/2000/svg" class="st0" d="M21.67,17.34C21.22,18.27,20.29,19,19,19s-2.22-0.73-2.67-1.66l-1.79,0.891C15.31,19.78,16.88,21,19,21  s3.69-1.22,4.46-2.77L21.67,17.34z M15,10.85c-0.61,0-1.1,0.38-1.1,1.65s0.49,1.65,1.1,1.65s1.1-0.38,1.1-1.65S15.61,10.85,15,10.85  z M23,10.85c-0.61,0-1.1,0.38-1.1,1.65s0.489,1.65,1.1,1.65s1.1-0.38,1.1-1.65S23.61,10.85,23,10.85z M35.99,36.86  c-0.92-6.471-3.33-7.46-6.65-8.83c-0.43-0.17-0.87-0.36-1.34-0.561c-0.19-0.09-0.38-0.17-0.58-0.26c-1.32-0.61-2.14-1.05-2.64-1.45  c-0.521-0.42-0.7-0.8-0.761-1.29C26.55,22.74,28,19.8,28,17V4.56l-1.18,0.21C26.1,4.91,25.58,5,25.05,5  c-1.439,0-2.37-0.24-3.35-0.49C20.71,4.26,19.68,4,18.21,4c-1.54,0-2.94,0.69-3.83,1.9l1.61,1.18C16.5,6.39,17.31,6,18.21,6  c1.22,0,2.08,0.22,3,0.45C22.22,6.71,23.36,7,25.05,7c0.32,0,0.63-0.02,0.95-0.06V17c0,3.44-2.62,7-7,7s-7-3.56-7-7V6.29  C12.23,5.59,13.61,2,18.21,2c1.61,0,2.76,0.28,3.88,0.55C23.06,2.78,23.98,3,25.05,3C26.12,3,27.19,2.74,28,2.47V0.34  C27.34,0.61,26.17,1,25.05,1c-0.83,0-1.6-0.18-2.49-0.4C21.38,0.32,20.05,0,18.21,0c-5.24,0-7.64,3.86-8.18,5.89L10,17  c0,2.8,1.45,5.74,3.98,7.47c-0.06,0.49-0.24,0.87-0.76,1.29c-0.5,0.4-1.32,0.84-2.64,1.45c-0.2,0.09-0.39,0.18-0.58,0.26  c-0.47,0.2-0.91,0.391-1.34,0.561c-3.32,1.37-5.73,2.359-6.65,8.83L1.85,38h34.3L35.99,36.86z M4.18,36c0.81-4.3,2.28-4.9,5.24-6.12  c0.62-0.25,1.29-0.53,2-0.86c1.09-0.5,2.01-0.949,2.73-1.479c0.8-0.56,1.36-1.22,1.64-2.12C16.76,25.78,17.83,26,19,26  s2.24-0.22,3.21-0.58c0.28,0.9,0.84,1.561,1.64,2.12c0.721,0.53,1.641,0.979,2.73,1.479c0.71,0.33,1.38,0.61,2,0.86  c2.96,1.22,4.43,1.83,5.24,6.12H4.18z"></path>
+                                                       </svg>
+                                                  </div>
+                                                  <div class="flex-1 min-w-0">
+                                                       <span class="text-sm font-medium text-gray-900 truncate dark:text-white group-hover:text-primary ">Profile Page</span>
+                                                  </div>
+                                             </a>
+                                        </li>
+                                        <li class="py-3 ">
+                                             <a href="security.html" title="security" class="flex items-center space-x-4 rtl:space-x-reverse group">
+                                                  <div class="flex-shrink-0">
+                                                       <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 32 32" class="me-3">
+                                                            <path xmlns="http://www.w3.org/2000/svg" d="M15.5,27.482C5.677,24.8,4.625,10.371,4.513,7.497C11.326,7.402,14.5,5.443,15.5,4.661  c0.999,0.782,4.174,2.742,10.986,2.836C26.375,10.371,25.323,24.8,15.5,27.482z" style="fill:var(--primary-color);" data-st="fill:var(--chart-color4);"></path>
+                                                            <path xmlns="http://www.w3.org/2000/svg" class="st2" d="M14.13,21.5c-0.801,0-1.553-0.311-2.116-0.873c-0.57-0.57-0.883-1.327-0.881-2.132  c0.001-0.8,0.314-1.55,0.879-2.11c0.555-0.563,1.297-0.876,2.093-0.885c0.131-0.001,0.256-0.054,0.348-0.146l4.63-4.63  c0.388-0.38,0.879-0.583,1.416-0.583s1.028,0.203,1.42,0.587c0.373,0.373,0.58,0.875,0.58,1.413c0,0.531-0.207,1.03-0.584,1.406  l-4.64,4.641c-0.094,0.095-0.146,0.222-0.146,0.354c0,0.782-0.311,1.522-0.873,2.087C15.693,21.189,14.938,21.5,14.13,21.5z"></path>
+                                                            <path xmlns="http://www.w3.org/2000/svg" class="st0" d="M15.5,4c0,0-2.875,3-11.5,3c0,0,0,18,11.5,21C27,25,27,7,27,7C18.375,7,15.5,4,15.5,4z M15.5,26.984  C6.567,24.43,5.217,11.608,5.015,7.965C11.052,7.797,14.213,6.15,15.5,5.251c1.287,0.899,4.448,2.545,10.484,2.713  C25.782,11.608,24.434,24.43,15.5,26.984z M22.27,10.37c-0.479-0.47-1.1-0.73-1.77-0.73s-1.29,0.261-1.77,0.73L14.1,15  c-0.92,0.01-1.79,0.37-2.44,1.03c-1.37,1.358-1.37,3.579,0,4.95c0.66,0.66,1.54,1.02,2.47,1.02c0.94,0,1.82-0.359,2.479-1.02  c0.66-0.66,1.021-1.53,1.021-2.44l4.64-4.64C22.74,13.43,23,12.81,23,12.14C23,11.47,22.74,10.84,22.27,10.37z M21.561,13.2  l-4.949,4.95c0.1,0.75-0.13,1.539-0.71,2.119C15.41,20.76,14.77,21,14.13,21c-0.64,0-1.28-0.24-1.76-0.73  c-0.98-0.979-0.98-2.56,0-3.539c0.49-0.489,1.12-0.729,1.76-0.729c0.12,0,0.24,0.01,0.36,0.03l4.949-4.95  c0.291-0.3,0.681-0.44,1.061-0.44s0.77,0.141,1.061,0.44C22.15,11.66,22.15,12.61,21.561,13.2z M19.79,12.14l0.71,0.7l-5.02,5.021  c0.27,0.56,0.18,1.238-0.29,1.699c-0.58,0.59-1.53,0.59-2.12,0c-0.58-0.58-0.58-1.529,0-2.119c0.47-0.461,1.16-0.562,1.71-0.291  L19.79,12.14z M16,11H9v-1h7V11z M14,13H9v-1h5V13z"></path>
+                                                       </svg>
+                                                  </div>
+                                                  <div class="flex-1 min-w-0">
+                                                       <span class="text-sm font-medium text-gray-900 truncate dark:text-white group-hover:text-primary ">Security</span>
+                                                  </div>
+                                             </a>
+                                        </li>
+                                        <li class="py-3 ">
+                                             <a href="Identification.html" title="Identification" class="flex items-center space-x-4 rtl:space-x-reverse group">
+                                                  <div class="flex-shrink-0">
+                                                       <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 24 24" class="me-3">
+                                                            <path xmlns="http://www.w3.org/2000/svg" d="M4,12c0-4.418,3.582-8,8-8s8,3.582,8,8s-3.582,8-8,8S4,16.418,4,12z" style="fill:var(--primary-color);" data-st="fill:var(--chart-color4);"></path>
+                                                            <path xmlns="http://www.w3.org/2000/svg" style="opacity:0.7;" d="M12,17.25c-1.689,0-3.265-0.909-4.113-2.372l1.298-0.752C9.766,15.128,10.844,15.75,12,15.75  c1.162,0,2.244-0.628,2.823-1.639l1.301,0.746C15.279,16.333,13.699,17.25,12,17.25z M8.5,12c0.552,0,1-0.672,1-1.5S9.052,9,8.5,9  s-1,0.672-1,1.5S7.948,12,8.5,12z M15.5,12c0.552,0,1-0.672,1-1.5S16.052,9,15.5,9c-0.552,0-1,0.672-1,1.5S14.948,12,15.5,12z"></path>
+                                                            <path xmlns="http://www.w3.org/2000/svg" class="st0" id="shock_x5F_color" d="M4,6H2V2h4v2H4V6z M22,2h-4v2h2v2h2V2z M6,20H4v-2H2v4h4V20z M5,11H2v2h3V11z   M22,11h-3v2h3V11z M13,19h-2v3h2V19z M13,2h-2v3h2V2z M22,18h-2v2h-2v2h4V18z"></path>
+                                                       </svg>
+                                                  </div>
+                                                  <div class="flex-1 min-w-0">
+                                                       <span class="text-sm font-medium text-gray-900 truncate dark:text-white group-hover:text-primary ">Identification</span>
+                                                  </div>
+                                             </a>
+                                        </li>
+                                        <li class="py-3 ">
+                                             <a href="referral.html" title="Referral" class="flex items-center space-x-4 rtl:space-x-reverse group">
+                                                  <div class="flex-shrink-0">
+                                                       <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 32 32" class="me-3">
+                                                            <path xmlns="http://www.w3.org/2000/svg" d="M15,5v12c0,0,0,2-2,2H5c0,0-2,0-2-2L3.01,4.89C3.04,4.46,3.29,3,5,3h8C13,3,15,3,15,5z   M27,13h-8c-1.71,0-1.96,1.46-1.99,1.89L17,27c0,2,2,2,2,2h8c2,0,2-2,2-2V15C29,13,27,13,27,13z" style="fill:var(--primary-color);" data-st="fill:var(--chart-color4);"></path>
+                                                            <path xmlns="http://www.w3.org/2000/svg" class="st0" d="M13,3H5C3.29,3,3.04,4.46,3.01,4.89L3,17c0,2,2,2,2,2h8c2,0,2-2,2-2V5C15,3,13,3,13,3z M9,12.5  c-1.93,0-3.5-1.57-3.5-3.5S7.07,5.5,9,5.5s3.5,1.57,3.5,3.5S10.93,12.5,9,12.5z"></path>
+                                                            <path xmlns="http://www.w3.org/2000/svg" class="st0" d="M14,16.12l0.99,0.99C14.96,17.54,14.71,19,13,19H5c0,0-2,0-2-2V5c0,0,0-2,2-2h8c0,0,2,0,2,2v7.88l-1-1V5  c0-0.8-0.55-0.99-1.01-1H5C4.19,4,4.01,4.55,4,5.01V17c0,0.81,0.55,0.99,1.01,1H13c0.81,0,0.99-0.55,1-1.01V16.12z M27,13h-8  c-1.71,0-1.96,1.46-1.99,1.89L18,15.88v-0.87c0.01-0.46,0.19-1.01,1-1.01h7.99c0.46,0.01,1.01,0.2,1.01,1v11.99  C27.99,27.45,27.81,28,27,28h-7.99C18.55,27.99,18,27.81,18,27v-6.88l-1-1V27c0,2,2,2,2,2h8c2,0,2-2,2-2V15C29,13,27,13,27,13z   M23,20h1v4h-4v-1h2.3L11.45,12.15C10.77,12.69,9.92,13,9,13c-2.21,0-4-1.79-4-4s1.79-4,4-4s4,1.79,4,4c0,0.92-0.31,1.77-0.85,2.45  L23,22.3V20z M12,9c0-1.65-1.35-3-3-3S6,7.35,6,9s1.35,3,3,3c0.64,0,1.25-0.21,1.74-0.56L9.15,9.85l0.7-0.7l1.59,1.59  C11.79,10.25,12,9.64,12,9z M22,26h4v-4h-1v3h-3V26z"></path>
+                                                       </svg>
+                                                  </div>
+                                                  <div class="flex-1 min-w-0">
+                                                       <span class="text-sm font-medium text-gray-900 truncate dark:text-white group-hover:text-primary ">Referral</span>
+                                                  </div>
+                                             </a>
+                                        </li>
+                                        <li class="py-3 ">
+                                             <a href="coupons.html" title="Reward Center" class="flex items-center space-x-4 rtl:space-x-reverse group">
+                                                  <div class="flex-shrink-0">
+                                                       <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 38 38" class="me-3">
+                                                            <rect xmlns="http://www.w3.org/2000/svg" x="6" y="10" width="26" height="18" style="fill:var(--primary-color);" data-st="fill:var(--chart-color4);"></rect>
+                                                            <path xmlns="http://www.w3.org/2000/svg" class="st0" d="M12,18H8v2h4V18z M20,26h-2v-2.056c-1.14-0.138-1.996-0.532-2.703-1.231l1.406-1.422  C17.212,21.795,17.878,22,19,22c0.02,0,2-0.012,2-1c0-0.438-0.143-0.649-0.545-0.809C19.968,19.999,19.329,20,19,20  c-0.421,0.007-1.349,0.001-2.19-0.332C15.643,19.207,15,18.26,15,17c0-1.723,1.388-2.654,3-2.919V12h2v2.056  c1.14,0.137,1.996,0.532,2.703,1.231l-1.406,1.422C20.787,16.206,20.122,16,19,16c-0.02,0-2,0.011-2,1  c0,0.438,0.143,0.649,0.545,0.809C18.032,18.001,18.688,18.002,19,18c0.44,0.012,1.349,0,2.19,0.332C22.357,18.793,23,19.74,23,21  c0,1.723-1.388,2.654-3,2.92V26z M12,30h6v2h-6V30z M20,30h6v2h-6V30z M28,30h6v2h-6V30z M4,30h6v2H4V30z M12,6h6v2h-6V6z M20,6h6v2  h-6V6z M28,6h6v2h-6V6z M4,6h6v2H4V6z M2,22v-6h2v6H2z M2,14V8h2v6H2z M2,30v-6h2v6H2z M34,22v-6h2v6H34z M34,14V8h2v6H34z M34,30  v-6h2v6H34z"></path>
+                                                       </svg>
+                                                  </div>
+                                                  <div class="flex-1 min-w-0">
+                                                       <span class="text-sm font-medium text-gray-900 truncate dark:text-white group-hover:text-primary ">Reward Center</span>
+                                                  </div>
+                                             </a>
+                                        </li>
+                                        <li class="py-3 ">
+                                             <a href="auth-login.html" title="Signout" class="flex items-center space-x-4 rtl:space-x-reverse group">
+                                                  <div class="flex-shrink-0">
+                                                       <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 24 24" class="me-3">
+                                                            <rect xmlns="http://www.w3.org/2000/svg" class="st0" width="24" height="24" style="fill:none;;" fill="none"></rect>
+                                                            <path xmlns="http://www.w3.org/2000/svg" d="M20,4c0-1.104-0.896-2-2-2H6C4.896,2,4,2.896,4,4v16c0,1.104,0.896,2,2,2h12  c1.104,0,2-0.896,2-2V4z" style="fill:var(--primary-color);" data-st="fill:var(--chart-color4);"></path>
+                                                            <path xmlns="http://www.w3.org/2000/svg" class="st0" d="M15,6.81v2.56c0.62,0.7,1,1.62,1,2.63c0,2.21-1.79,4-4,4s-4-1.79-4-4c0-1.01,0.38-1.93,1-2.63V6.81  C7.21,7.84,6,9.78,6,12c0,3.31,2.69,6,6,6c3.31,0,6-2.69,6-6C18,9.78,16.79,7.84,15,6.81z M13,6.09C12.68,6.03,12.34,6,12,6  s-0.68,0.03-1,0.09V12h2V6.09z"></path>
+                                                       </svg>
+                                                  </div>
+                                                  <div class="flex-1 min-w-0">
+                                                       <span class="text-sm font-medium text-gray-900 truncate dark:text-white group-hover:text-primary ">Signout</span>
+                                                  </div>
+                                             </a>
+                                        </li>
+                                   </ul>
+                              </div>
+                         </div>
+                    </nav>
+                    <!-- Left aside bar -->
+                    <div style="display: none;" x-transition:enter="transform transition-transform duration-300" x-transition:enter-start="ltr:-translate-x-full rtl:translate-x-full:" x-transition:enter-end="ltr:translate-x-0 rtl:-translate-x-0" x-transition:leave="transform transition-transform duration-300" x-transition:leave-start="ltr:translate-x-0 rtl:-ltr:translate-x-0" x-transition:leave-end="ltr:-translate-x-full rtl:translate-x-full:" x-show="isSidebarOpen" class="fixed inset-y-0 ltr:left rtl:right-0  z-10 flex-shrink-0 w-64 bg-white dark:bg-gray-800 border-r-2 border-indigo-100 shadow-lg sm:left-16 ltr:rounded-tr-3xl rtl:rounded-tl-3xl ltr:rounded-br-3xl rtl:rounded-bl-3xl sm:w-72 lg:static lg:w-64 ">
+                         <!-- main menu -->
+                         <nav x-show="currentSidebarTab == 'linksTab'" aria-label="Main" class="flex flex-col h-full scroll-smooth focus:scroll-auto no-scrollbar  scrollbar-hide mein-menu">
+                              <!-- Logo -->
+                              <div class="flex items-center justify-start flex-shrink-0 py-5">
+                                   <a href="#" class="flex space-x-2 ms-5">
+                                        <div class=" text-lg font-extrabold text-gray-900 dark:text-white md:text-xl lg:text-3xl flex m-0 p-0">
+                                             <span class="text-transparent bg-clip-text bg-gradient-to-r to-gray-700 dark:to-white from-gray-700 dark:from-white me-2">
+                                                  <i class="fa-brands fa-gg-circle text-3xl"></i>
+                                             </span>
+                                        </div>
+                                        <h2 class=" text-lg font-bold   md:text-xl lg:text-3xl flex m-0 p-0 text-gray-800 dark:text-white me-2">Cryptoon</h2>
+                                   </a>
+                              </div>
+                              <!-- Links -->
+                              <div class="flex-1 px-4 space-y-2 overflow-hidden hover:overflow-auto  scrollbar-hide no-scrollbar menu-list">
+                                   <!-- Dashboard -->
+                                   <a href="index.html" title="index.html" class="flex items-start  space-x-2  transition-colors rounded-lg group  hover:bg-primary text-[#76808F]">
+                                        <span aria-hidden="true" class="p-2 pt-2  rounded-lg   group-hover:text-white">
+                                             <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 ">
+                                                  <path xmlns="http://www.w3.org/2000/svg" d="M34,18.756V34H22v-8h-6v8h-4V14.31l7-3.89L34,18.756z M34,16.472V6h-6v7.139L34,16.472z" class="fill-primary group-hover:fill-white"></path>
+                                                  <path xmlns="http://www.w3.org/2000/svg" d="M34,14.19V6h-6v2h4v5.08L19,5.86L0.51,16.13l0.98,1.74L19,8.14l17.51,9.73l0.98-1.74L34,14.19z M32,32h-8v-8H14  v8H6V17.653l-2,1.111V34h12v-8h6v8h12V18.764l-2-1.111V32z" class="fill-[#76808F]  group-hover:fill-white "></path>
+                                             </svg>
+                                        </span>
+                                        <div class="rtl:px-2">
+                                             <span class="text-gray-800 dark:text-white group-hover:text-white  font-semibold capitalize">Dashboard</span>
+                                             <span class="block pt-0 mt-0 text-gray-400 group-hover:text-white text-sm capitalize">analytics Report</span>
+                                        </div>
+                                   </a>
+                                   <!-- Exchange -->
+                                   <a href="exchange.html" title="exchange.html" class="flex  items-center space-x-2  transition-colors rounded-lg group hover:bg-primary   text-[#76808F]">
+                                        <span aria-hidden="true" class="p-2  transition-colors rounded-lg  pt-2  text-white">
+                                             <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 stroke-1">
+                                                  <path xmlns="http://www.w3.org/2000/svg" d="M20,25c0-1.698,0-6.334,0-11c0-4.418-1.582-8-6-8c-2.083,0-4.072,0.888-5.538,2.335  C5.708,11.053,4,14.826,4,19c0,8.284,6.716,15,15,15c2.736,0,5.294-0.745,7.503-2.025C22.87,31.719,20,28.698,20,25z" class="fill-primary "></path>
+                                                  <path xmlns="http://www.w3.org/2000/svg" d="M15,11l-1,0.01c0,0,0,0,0-0.01H15z M22,0.24v2.04C29.95,3.69,36,10.65,36,19c0,4.17-1.52,8.01-4.03,10.97  l-0.02-0.02C30.68,31.22,28.93,32,27,32c-2.79,0-5.2-1.64-6.32-4H24l2-2h-5.92C20.02,25.67,20,25.34,20,25s0.02-0.67,0.08-1H28l2-2  h-9.32c1.12-2.36,3.53-4,6.32-4c1.93,0,3.68,0.78,4.95,2.05l1.41-1.41C31.73,17.01,29.48,16,27,16c-3.91,0-7.25,2.51-8.48,6H16v2  h2.06C18.02,24.33,18,24.66,18,25s0.02,0.67,0.06,1H16v2h2.52c1.23,3.48,4.56,5.99,8.46,6C24.6,35.28,21.88,36,19,36  C9.63,36,2,28.37,2,19c0-6.07,3.2-11.41,8-14.41V6.1C8.24,6.44,6,7.72,6,11c0,2.78,2.64,3.44,4.76,3.97C12.96,15.52,14,15.9,14,17  c0,2.82-2.5,2.99-2.99,3C10.5,19.99,8,19.82,8,17H6c0,3.28,2.24,4.56,4,4.9V24h2v-2.1c1.76-0.341,4-1.62,4-4.9  c0-2.78-2.64-3.44-4.76-3.97C9.04,12.48,8,12.1,8,11c0-2.82,2.5-2.99,3-3c2.81,0,2.99,2.48,3,3h2c0-1.57-0.86-4.42-4-4.91V3.52  C14.13,2.54,16.51,2,19,2c0.34,0,0.67,0.01,1,0.03V0.02C19.67,0.01,19.33,0,19,0C8.52,0,0,8.52,0,19c0,10.48,8.52,19,19,19  c10.48,0,19-8.52,19-19C38,9.54,31.06,1.68,22,0.24z" class="fill-[#76808F]  group-hover:fill-white"></path>
+                                             </svg>
+                                        </span>
+                                        <div class="rtl:px-2">
+                                             <span class="text-gray-800 dark:text-white group-hover:text-white  font-semibold capitalize">Exchange</span>
+                                             <span class="block pt-0 mt-0 text-gray-400 group-hover:text-white text-sm capitalize">Crypto asset Exchange</span>
+                                        </div>
+                                   </a>
+                                   <!-- market -->
+                                   <a href="market.html" class="flex  items-center space-x-2  transition-colors rounded-lg group hover:bg-primary   text-[#76808F]">
+                                        <span aria-hidden="true" class="p-2  transition-colors ded-lg  group-hover:text-white pt-2">
+                                             <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+                                                  <linearGradient id="crp_svg" gradientUnits="userSpaceOnUse" x1="13.876" y1="13.876" x2="50.1249" y2="50.1249">
+                                                       <stop offset="0"></stop>
+                                                       <stop offset="1"></stop>
+                                                  </linearGradient>
+                                                  <polygon points="50,34 50,30 39.465,30 55.517,20.732 53.518,17.269 37.464,26.537 42.732,17.412 39.268,15.412 
+         34,24.536 34,6 30,6 30,24.536 24.732,15.412 21.268,17.413 26.536,26.536 10.483,17.268 8.483,20.732 24.535,30 14,30 14,34 
+         24.537,34 8.483,43.269 10.483,46.732 26.536,37.465 21.268,46.589 24.732,48.589 30,39.464 30,58 34,58 34,39.465 39.268,48.589 
+         42.732,46.589 37.465,37.465 53.517,46.732 55.517,43.269 39.463,34 	" class="fill-primary "></polygon>
+                                                  <path d="M50,36c-2.209,0-4-1.791-4-4s1.791-4,4-4s4,1.791,4,4S52.209,36,50,36z M36,6c0,2.209-1.791,4-4,4
+         s-4-1.791-4-4s1.791-4,4-4S36,3.791,36,6z M36,58c0,2.209-1.791,4-4,4s-4-1.791-4-4s1.791-4,4-4S36,55.791,36,58z M18,32
+         c0-2.209-1.791-4-4-4s-4,1.791-4,4s1.791,4,4,4S18,34.209,18,32z M44.464,18.412c-1.104,1.913-3.552,2.568-5.464,1.464
+         c-1.914-1.104-2.568-3.551-1.465-5.464c1.105-1.913,3.551-2.569,5.465-1.464C44.912,14.052,45.568,16.499,44.464,18.412z
+         M11.483,15.536c1.913,1.104,2.569,3.551,1.464,5.464s-3.551,2.568-5.464,1.464S4.915,18.914,6.02,17S9.57,14.432,11.483,15.536z
+         M56.517,41.536c1.913,1.104,2.568,3.551,1.464,5.464s-3.551,2.569-5.464,1.465S49.948,44.913,51.053,43
+         S54.604,40.432,56.517,41.536z M25,44.124c-1.913-1.104-4.36-0.448-5.465,1.464c-1.104,1.913-0.448,4.36,1.465,5.465
+         s4.359,0.448,5.464-1.465C27.568,47.676,26.913,45.229,25,44.124z M26.464,14.412c1.104,1.913,0.448,4.36-1.465,5.464
+         s-4.359,0.449-5.464-1.464s-0.449-4.359,1.464-5.464S25.359,12.499,26.464,14.412z M7.483,41.536
+         c1.913-1.104,4.36-0.449,5.465,1.464s0.448,4.36-1.465,5.465C9.571,49.569,7.125,48.913,6.02,47S5.57,42.641,7.483,41.536z
+         M52.517,15.536c1.913-1.104,4.359-0.449,5.464,1.464s0.45,4.36-1.463,5.464s-4.36,0.448-5.465-1.465S50.604,16.641,52.517,15.536z
+         M39,44.124c-1.914,1.104-2.568,3.552-1.465,5.465s3.552,2.568,5.465,1.464s2.568-3.552,1.463-5.465
+         C43.359,43.676,40.912,43.02,39,44.124z M38,32c0,3.313-2.687,6-6,6s-6-2.687-6-6s2.687-6,6-6S38,28.687,38,32z" class="fill-[#76808F] group-hover:fill-white "></path>
+                                             </svg>
+                                        </span>
+                                        <div class="rtl:px-2">
+                                             <span class="text-gray-800 dark:text-white group-hover:text-white  font-semibold capitalize">market</span>
+                                             <span class="block pt-0 mt-0 text-gray-400 group-hover:text-white text-sm capitalize">Market CryptoPrice</span>
+                                        </div>
+                                   </a>
+                                   <!-- ico -->
+                                   <a href="ico.html" title="ico.html" class="flex  items-center space-x-2  transition-colors rounded-lg group hover:bg-primary   text-[#76808F]">
+                                        <span aria-hidden="true" class="p-2 pt-1 transition-colors ded-lg  group-hover:text-white pt-2">
+                                             <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+                                                  <path class="fill-[#76808F] group-hover:fill-white " d="M20,57.921c-0.37,0-0.741-0.096-1.072-0.288L6.071,50.206C5.408,49.823,5,49.116,5,48.352V33.506
+                                                           c0-0.765,0.409-1.473,1.071-1.856l12.857-7.422c0.663-0.383,1.479-0.383,2.143,0l12.856,7.422C34.592,32.033,35,32.741,35,33.506
+                                                           v14.846c0,0.765-0.408,1.472-1.072,1.854l-12.856,7.427C20.741,57.825,20.37,57.921,20,57.921z M11,46.125l9,5.198l9-5.198V35.732
+                                                           l-9-5.194l-9,5.194V46.125z M44,57.919c-0.371,0-0.739-0.096-1.072-0.287L30.071,50.21C29.409,49.827,29,49.12,29,48.352V33.508
+                                                           c0-0.765,0.408-1.473,1.071-1.856l12.857-7.427c0.664-0.383,1.48-0.383,2.145,0l12.855,7.427C58.592,32.035,59,32.743,59,33.508
+                                                           v14.844c0,0.769-0.408,1.476-1.072,1.858l-12.855,7.422C44.739,57.823,44.371,57.919,44,57.919z M35,46.125l9,5.196l9-5.196V35.732
+                                                           l-9-5.198l-9,5.198V46.125z M32,37.135c-0.371,0-0.739-0.096-1.072-0.287l-12.856-7.422C17.409,29.042,17,28.335,17,27.567V12.724
+                                                           c0-0.766,0.408-1.474,1.071-1.856L30.928,3.44c0.664-0.383,1.48-0.383,2.145,0l12.855,7.427C46.592,11.25,47,11.958,47,12.724
+                                                           v14.844c0,0.768-0.408,1.475-1.072,1.858l-12.855,7.422C32.739,37.039,32.371,37.135,32,37.135z M23,25.341l9,5.196l9-5.196V14.948
+                                                           L32,9.75l-9,5.198V25.341z"></path>
+                                                  <path class="fill-primary group-hover:fill-white " d="M31.997,51.321l-13.926-8.046C17.408,42.893,17,42.184,17,41.419V25.341l13.929-8.044
+                                                           c0.663-0.383,1.479-0.383,2.144,0L47,25.339v16.08c0,0.765-0.408,1.474-1.072,1.856L31.997,51.321z M23,39.195l9,5.198l9-5.198
+                                                           V28.802l-9-5.194l-9,5.194V39.195z"></path>
+                                             </svg>
+                                        </span>
+                                        <div class="rtl:px-2">
+                                             <span class="text-gray-800 dark:text-white group-hover:text-white  font-semibold capitalize">ico</span>
+                                             <span class="block pt-0 mt-0 text-gray-400 group-hover:text-white text-sm capitalize">Initial Coin Offering</span>
+                                        </div>
+                                   </a>
+                                   <!-- future -->
+                                   <a href="future.html" title="future.html" class="flex  items-center space-x-2  transition-colors rounded-lg group hover:bg-primary   text-[#76808F]">
+                                        <span aria-hidden="true" class="p-2  transition-colors ded-lg  group-hover:text-white pt-2">
+                                             <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 ">
+                                                  <path class="fill-primary " d="M21.972,34.25c0-4.906,3.495-8.992,8.13-9.912l-3.492-7.764L14.317,40.282l8.673-1.635
+ C22.345,37.315,21.972,35.828,21.972,34.25z M41.17,38.647l8.673,1.635L37.55,16.574l-3.491,7.764
+ c4.635,0.92,8.129,5.006,8.129,9.912C42.188,35.828,41.815,37.315,41.17,38.647z M32.08,26.968c-3.875,0-7.016,3.141-7.016,7.016
+ c0,3.874,3.141,7.016,7.016,7.016c3.875,0,7.018-3.142,7.018-7.016C39.098,30.109,35.955,26.968,32.08,26.968z"></path>
+                                                  <path class="fill-[#76808F] group-hover:fill-white " d="M60.001,32c0.001,15.461-12.539,28-28.003,28C16.538,60,4,47.462,4.001,32.002C3.997,16.537,16.536,4,31.996,4
+ C47.46,4,60,16.537,60.001,32L60.001,32z M54.001,32C54,19.851,44.144,10,31.996,10c-12.145,0-21.999,9.85-21.995,22.001
+ C10,44.146,19.852,54,31.998,54C44.146,54,54.002,44.145,54.001,32L54.001,32z"></path>
+                                             </svg>
+                                        </span>
+                                        <div class="rtl:px-2">
+                                             <span class="text-gray-800 dark:text-white group-hover:text-white  font-semibold capitalize">future</span>
+                                             <span class="block pt-0 mt-0 text-gray-400 group-hover:text-white text-sm capitalize">Future Trade</span>
+                                        </div>
+                                   </a>
+                                   <!-- p2p -->
+                                   <a href="p2p.html" title="p2p.html" class="flex  items-center space-x-2  transition-colors rounded-lg group hover:bg-primary   text-[#76808F]">
+                                        <span aria-hidden="true" class="p-2  transition-colors ded-lg  group-hover:text-white pt-2">
+                                             <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 ">
+                                                  <path d="M28,52h8v4h-8V52z M16,56h8v-4h-8V56z M4,36v8h4v-8H4z M4,48v8h8v-4H8v-4H4z M4,24v8h4v-8H4z M36,8h-8v4h8V8z  M48,8h-8v4h8V8z M60,28v-8h-4v8H60z M60,16V8h-8v4h4v4H60z M60,40v-8h-4v8H60z" class="fill-primary "></path>
+                                                  <path d="M30,28H6c-1.104,0-2-0.896-2-2V10c0-1.104,0.896-2,2-2h24c1.104,0,2,0.896,2,2v16C32,27.104,31.104,28,30,28z
+                 M8,24h20V12H8V24z M22,28c-0.843,0-7.157,0-8,0c-1.104,0-2,0.896-2,2s0.896,2,2,2c0.843,0,7.157,0,8,0c1.104,0,2-0.896,2-2
+             S23.104,28,22,28z M58,56H34c-1.104,0-2-0.896-2-2V38c0-1.104,0.896-2,2-2h24c1.104,0,2,0.896,2,2v16C60,55.104,59.104,56,58,56z
+                 M36,52h20V40H36V52z M50,56c-0.844,0-7.157,0-8,0c-1.104,0-2,0.896-2,2s0.896,2,2,2c0.843,0,7.156,0,8,0c1.104,0,2-0.896,2-2 S51.104,56,50,56z" class="fill-[#76808F]  group-hover:fill-white"></path>
+                                             </svg>
+                                        </span>
+                                        <div class="rtl:px-2">
+                                             <span class="text-gray-800 dark:text-white group-hover:text-white  font-semibold capitalize">p2p</span>
+                                             <span class="block pt-0 mt-0 text-gray-400 group-hover:text-white text-sm capitalize">Person to Person</span>
+                                        </div>
+                                   </a>
+                                   <!-- Battle -->
+                                   <a href="battele.html" title="battele.html" class="flex  items-center space-x-2  transition-colors rounded-lg group hover:bg-primary   text-[#76808F]">
+                                        <span aria-hidden="true" class="p-2 pt-1 transition-colors ded-lg  group-hover:text-white pt-2">
+                                             <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 ">
+                                                  <path d="M52.069,24.893c3.283,5.371,5.676,11.109,6.327,15.939c1.7-3.766,3.014-11.133-1.376-19.159
+     c1.358-0.886,1.722-1.15,1.824-1.355c0.274-0.554-1.862-3.773-2.479-3.734c-0.226,0.015-0.609,0.248-1.955,1.154
+     c-5.685-7.169-12.979-8.83-17.109-8.734c4.196,2.483,8.549,6.923,12.218,12.04c-3.22,2.163-8.002,5.344-15.179,10.016
+     c-0.802,0.522-1.572,1.022-2.34,1.521c-0.768-0.499-1.539-0.999-2.34-1.521c-7.177-4.672-11.959-7.853-15.179-10.016
+     c3.669-5.117,8.022-9.557,12.218-12.04c-4.131-0.096-11.425,1.565-17.11,8.734c-1.345-0.907-1.729-1.139-1.955-1.154
+     c-0.617-0.039-2.754,3.181-2.479,3.734c0.103,0.205,0.466,0.469,1.825,1.355c-4.39,8.025-3.077,15.393-1.376,19.159
+     c0.652-4.83,3.044-10.568,6.327-15.939c3.246,2.124,8.038,5.29,15.137,10.081c0.207,0.14,0.399,0.271,0.604,0.408
+     C15.214,43.411,8.157,47.727,8.007,48.336c-0.16,0.711,2.051,4.043,2.764,4.166c0.644,0.11,7.943-5.148,21.229-14.186
+     c13.285,9.037,20.585,14.296,21.229,14.186c0.713-0.123,2.924-3.455,2.764-4.166c-0.148-0.609-7.207-4.925-19.663-12.954
+     c0.204-0.138,0.396-0.269,0.604-0.408C44.032,30.183,48.824,27.017,52.069,24.893z" class="fill-primary "></path>
+                                                  <path d="M45.01,30c-0.353,0-0.701,0.103-1.01,0.234v-2.661C44,21.178,37.885,16,32,16c-5.878,0-12,5.178-12,11.573
+     v2.66C19.692,30.102,19.344,30,18.992,30C17.998,30,17,30.818,17,34.081C17,37.348,18.161,40,20.1,40
+     c0.055,0,0.097-0.024,0.149-0.031c0.642,4.521,2.502,7.143,5.143,9.307C26.98,50.576,29.168,52,32,52
+     c2.829,0,5.016-1.424,6.61-2.725c2.636-2.164,4.498-4.786,5.141-9.307C43.804,39.975,43.846,40,43.902,40
+     C45.841,40,47,37.348,47,34.081C47,30.818,46.006,30,45.01,30z M40,36.188c0,6.249-1.94,8.365-3.928,9.996
+     C34.535,47.438,33.276,48,32,48c-1.281,0-2.538-0.562-4.074-1.819C25.94,44.553,24,42.44,24,36.188v-8.615
+     C24,23.377,28.376,20,32,20c3.623,0,8,3.378,8,7.573V36.188z" class="fill-[#76808F]  group-hover:fill-white"></path>
+                                             </svg>
+                                        </span>
+                                        <div class="rtl:px-2">
+                                             <span class="text-gray-800 dark:text-white group-hover:text-white  font-semibold capitalize">battel</span>
+                                             <span class="block pt-0 mt-0 text-gray-400 group-hover:text-white text-sm capitalize">Easiest Way to Trade</span>
+                                        </div>
+                                   </a>
+                                   <div>
+                                        <div id="accordion-collapse" data-accordion="collapse" class="gap-3">
+                                             <!-- Trade -->
+                                             <div class="accordian-wraper">
+                                                  <div id="accordion-collapse-heading-1">
+                                                       <button type="button" class="flex items-center justify-start w-full   rtl:text-right  gap-3 pe-2   transition-colors rounded-lg group hover:bg-primary   " data-accordion-target="#accordion-collapse-body-1" aria-controls="accordion-collapse-body-1">
+                                                            <span aria-hidden="true" class="p-2  transition-colors ded-lg  group-hover:text-white pt-2">
+                                                                 <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 64 64">
+                                                                      <path class="fill-primary group-hover:fill-white" d="M32,18c0,7.733-6.267,14-14,14S4,25.733,4,18S10.267,4,18,4S32,10.267,32,18z M46,32c-7.732,0-14,6.268-14,14
+             s6.268,14,14,14s14-6.268,14-14S53.732,32,46,32z"></path>
+                                                                      <path class="st0" d="M51.979,50.234l-2-11c-0.1-0.549-0.495-0.998-1.028-1.164s-1.113-0.023-1.508,0.371l-2.38,2.379L23.791,19.549
+             C23.923,19.054,24,18.537,24,18c0-3.313-2.687-6-6-6s-6,2.687-6,6s2.687,6,6,6c0.537,0,1.054-0.077,1.549-0.209L40.82,45.063
+             l-2.378,2.379c-0.395,0.395-0.537,0.975-0.372,1.508c0.167,0.533,0.615,0.93,1.164,1.029l11,2
+             C51.204,52.154,52.155,51.203,51.979,50.234z"></path>
+                                                                 </svg>
+                                                            </span>
+                                                            <span class="text-start me-auto block">
+                                                                 <span class="text-gray-800 dark:text-white group-hover:text-white  font-semibold capitalize">Trade</span>
+                                                                 <span class="block pt-0 mt-0 text-gray-400 group-hover:text-white text-sm capitalize">Easiest Way to Trade</span>
+                                                            </span>
+                                                            <svg data-accordion-icon="" class="w-3 h-3 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                                                                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"></path>
+                                                            </svg>
+                                                       </button>
+                                                  </div>
+                                                  <div id="accordion-collapse-body-1" class="hidden" aria-labelledby="accordion-collapse-heading-1">
+                                                       <div class="px-12">
+                                                            <ul class="list-none space-y-2 py-2">
+                                                                 <li>
+                                                                      <a href="convert.html" title="convert.html" class="text-gray-800 dark:text-white group-hover:text-white   capitalize hover:text-primary dark:hover:text-primary">convert</a>
+                                                                 </li>
+                                                                 <li>
+                                                                      <a href="margin.html" title="margin.html" class="text-gray-800 dark:text-white group-hover:text-white   capitalize hover:text-primary dark:hover:text-primary">margin</a>
+                                                                 </li>
+                                                            </ul>
+                                                       </div>
+                                                  </div>
+                                             </div>
+                                             <!-- Finace -->
+                                             <div class="accordian-wraper mt-2">
+                                                  <div id="accordion-collapse-heading-2">
+                                                       <button type="button" class="flex items-center justify-start w-full    rtl:text-right  gap-3 pe-2  transition-colors rounded-lg group hover:bg-primary " data-accordion-target="#accordion-collapse-body-2" aria-expanded="false" aria-controls="accordion-collapse-body-2">
+                                                            <span aria-hidden="true" class="p-2  transition-colors ded-lg  group-hover:text-white pt-2">
+                                                                 <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 64 64">
+                                                                      <path class="fill-primary group-hover:fill-white" d="M31.997,60C16.537,60,3.999,47.462,4,32.002C3.996,16.537,16.535,4,31.995,4C47.459,4,59.999,16.537,60,32
+             S47.461,60,31.997,60z M53.999,32c-0.001-12.149-9.857-22-22.005-22C19.85,10,9.995,19.851,9.999,32.002
+             C9.998,44.146,19.85,54,31.996,54C44.144,54,54,44.145,53.999,32L53.999,32z"></path>
+                                                                      <path class="st0" d="M47.282,27.597c0.638-4.258-2.604-6.547-7.038-8.074l1.438-5.768l-3.51-0.875l-1.4,5.616
+             c-0.924-0.23-1.871-0.447-2.813-0.662l1.409-5.653l-3.51-0.875l-1.439,5.767c-0.764-0.175-1.514-0.347-2.243-0.527l0.004-0.017
+             l-4.842-1.21l-0.934,3.75c0,0,2.606,0.597,2.55,0.635c1.423,0.354,1.679,1.296,1.636,2.042l-3.939,15.801
+             c-0.173,0.432-0.615,1.079-1.609,0.833c0.035,0.052-2.552-0.636-2.552-0.636l-1.743,4.019l4.569,1.14
+             c0.85,0.213,1.683,0.435,2.503,0.646l-1.453,5.833l3.507,0.876l1.438-5.774c0.958,0.262,1.888,0.5,2.799,0.727l-1.434,5.745
+             l3.51,0.876l1.454-5.824c4.734,0.896,10.564,0.461,12.384-4.739c1.517-4.325-1.217-7.469-3.226-8.515
+             C45.095,32.224,46.821,30.714,47.282,27.597L47.282,27.597z M39.26,38.847c-1.084,4.36-8.425,2.004-10.806,1.413l1.929-7.729
+             C32.761,33.124,40.395,34.3,39.26,38.847L39.26,38.847z M40.346,27.535c-0.989,3.966-7.1,1.951-9.083,1.458l1.748-7.011
+             C34.994,22.476,41.377,23.397,40.346,27.535z"></path>
+                                                                 </svg>
+                                                            </span>
+                                                            <span class="text-start me-auto block">
+                                                                 <span class="text-gray-800 dark:text-white group-hover:text-white  font-semibold capitalize">Finace</span>
+                                                                 <span class="block pt-0 mt-0 text-gray-400 group-hover:text-white text-sm capitalize">Investment Solution</span>
+                                                            </span>
+                                                            <svg data-accordion-icon="" class="w-3 h-3 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                                                                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"></path>
+                                                            </svg>
+                                                       </button>
+                                                  </div>
+                                                  <div id="accordion-collapse-body-2" class="hidden" aria-labelledby="accordion-collapse-heading-2">
+                                                       <div class="px-12">
+                                                            <ul class="list-none space-y-2 py-2">
+                                                                 <li>
+                                                                      <a href="crypton-loan.html" title="crypton-loan.html" class="text-gray-800 dark:text-white group-hover:text-white   capitalize hover:text-primary dark:hover:text-primary">Crypto Loan</a>
+                                                                 </li>
+                                                                 <li>
+                                                                      <a href="crypton-pay.html" title="crypton-pay.html" class="text-gray-800 dark:text-white group-hover:text-white   capitalize hover:text-primary dark:hover:text-primary">Cryptoon Pay</a>
+                                                                 </li>
+                                                            </ul>
+                                                       </div>
+                                                  </div>
+                                             </div>
+                                             <!-- App -->
+                                             <div class="accordian-wraper mt-2">
+                                                  <div id="accordion-collapse-heading-3">
+                                                       <button type="button" class="flex items-center justify-start w-full    rtl:text-right  gap-3 pe-2  transition-colors rounded-lg group hover:bg-primary " data-accordion-target="#accordion-collapse-body-3" aria-expanded="false" aria-controls="accordion-collapse-body-3">
+                                                            <span aria-hidden="true" class="p-2  transition-colors ded-lg  group-hover:text-white pt-2">
+                                                                 <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 38 38" width="24px" height="24px">
+                                                                      <ellipse cx="19" cy="17" rx="13" ry="9" style="fill:var(--primary-color);" data-st="fill:var(primary-color);"></ellipse>
+                                                                      <path class="group-hover:fill-white" d="M38,17c0,8.3-8.5,15-19,15c-0.6,0-1.3,0-1.9-0.1L11,38v-9.6c0.6,0.3,1.3,0.5,2,0.7v4l3.3-3.3  c0.9,0.1,1.7,0.2,2.7,0.2c9.4,0,17-5.8,17-13c0-7.2-7.6-13-17-13C9.6,4,2,9.8,2,17c0,4.3,2.8,8.1,7,10.5v2.2C3.6,27.1,0,22.4,0,17  C0,8.7,8.5,2,19,2C29.5,2,38,8.7,38,17z M16,18h-4v2h4V18z M16,14h-4v2h4V14z M22,18h2c2.2,0,4-1.8,4-4s-1.8-4-4-4h-4v14h2V18z   M22,12h2c1.1,0,2,0.9,2,2s-0.9,2-2,2h-2V12z"></path>
+                                                                 </svg>
+                                                            </span>
+                                                            <span class="text-start me-auto block">
+                                                                 <span class="text-gray-800 dark:text-white group-hover:text-white  font-semibold capitalize">App</span>
+                                                                 <span class="block pt-0 mt-0 text-gray-400 group-hover:text-white text-sm capitalize">Chat Group</span>
+                                                            </span>
+                                                            <svg data-accordion-icon="" class="w-3 h-3 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                                                                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"></path>
+                                                            </svg>
+                                                       </button>
+                                                  </div>
+                                                  <div id="accordion-collapse-body-3" class="hidden" aria-labelledby="accordion-collapse-heading-3">
+                                                       <div class="px-12">
+                                                            <ul class="list-none space-y-2 py-2">
+                                                                 <li>
+                                                                      <a href="calendar.html" title="calndar.html" class="text-gray-800 dark:text-white group-hover:text-white   capitalize hover:text-primary dark:hover:text-primary">Calndar</a>
+                                                                 </li>
+                                                                 <li>
+                                                                      <a href="chat-app.html" title="chat-app.html" class="text-gray-800 dark:text-white group-hover:text-white   capitalize hover:text-primary dark:hover:text-primary">Chat App</a>
+                                                                 </li>
+                                                            </ul>
+                                                       </div>
+                                                  </div>
+                                             </div>
+                                        </div>
+                                        <hr class="my-5">
+                                        <div id="accordion-color" data-accordion="collapse">
+                                             <!-- form input-->
+                                             <div class="accordian-wraper mt-2">
+                                                  <div id="accordion-color-heading-1">
+                                                       <button type="button" class="flex items-center justify-start w-full    rtl:text-right  gap-3 pe-2  transition-colors rounded-lg group hover:bg-primary " data-accordion-target="#accordion-color-body-1" aria-expanded="false" aria-controls="accordion-color-body-1">
+                                                            <span aria-hidden="true" class="p-2  transition-colors ded-lg  group-hover:text-white pt-2">
+                                                                 <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="20px" viewBox="0 0 32 32">
+                                                                      <path d="M2,0v32h28V0H2z M28,30H4V2h24V30z" class=" group-hover:fill-gray-100"></path>
+                                                                      <path d="M19,8V4H6v10h20V8H19z M8,6h9v2H8V6z M24,12H8v-2h16V12z" class="fill-primary group-hover:fill-gray-100"></path>
+                                                                      <path d="M19,20v-4H6v10h20v-6H19z M8,18h9v2H8V18z M24,24H8v-2h16V24z" class="fill-primary group-hover:fill-gray-100"></path>
+                                                                 </svg>
+                                                            </span>
+                                                            <span class="text-start me-auto block">
+                                                                 <span class="text-gray-800 dark:text-white group-hover:text-white  font-semibold capitalize">Form Input</span>
+                                                                 <span class="block pt-0 mt-0 text-gray-400 group-hover:text-white text-sm capitalize">Crypto</span>
+                                                            </span>
+                                                            <svg data-accordion-icon="" class="w-3 h-3 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                                                                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"></path>
+                                                            </svg>
+                                                       </button>
+                                                  </div>
+                                                  <div id="accordion-color-body-1" class="hidden" aria-labelledby="accordion-color-heading-1">
+                                                       <div class="px-12">
+                                                            <ul class="list-none space-y-2 py-2">
+                                                                 <li>
+                                                                      <a href="tailwind-form.html" title="tilwind-form" class="text-gray-800 dark:text-white group-hover:text-white   capitalize hover:text-primary dark:hover:text-primary">Tilwind Form</a>
+                                                                 </li>
+                                                                 <li>
+                                                                      <a href="custom-form.html" title="custom-form" class="text-gray-800 dark:text-white group-hover:text-white   capitalize hover:text-primary dark:hover:text-primary">Custom Form</a>
+                                                                 </li>
+                                                                 <li>
+                                                                      <a href="wizard-form.html" title="Wizard-form" class="text-gray-800 dark:text-white group-hover:text-white   capitalize hover:text-primary dark:hover:text-primary">Wizard Form</a>
+                                                                 </li>
+                                                                 <li>
+                                                                      <a href="Inputmask-form.html" title="Inputmask-form" class="text-gray-800 dark:text-white group-hover:text-white   capitalize hover:text-primary dark:hover:text-primary text-nowrap">Inputmask Form</a>
+                                                                 </li>
+                                                            </ul>
+                                                       </div>
+                                                  </div>
+                                             </div>
+
+                                             <!-- widget-->
+                                             <div class="accordian-wraper mt-2 mb-14">
+                                                  <div id="accordion-color-heading-3">
+                                                       <button type="button" class="flex items-center justify-start w-full    rtl:text-right  gap-3 pe-2  transition-colors rounded-lg group hover:bg-primary" data-accordion-target="#accordion-color-body-3" aria-expanded="false" aria-controls="accordion-color-body-3">
+                                                            <span aria-hidden="true" class="p-2 pt-1 transition-colors ded-lg  group-hover:text-white pt-2">
+                                                                 <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 32 32">
+                                                                      <path d="M15.5,13.5c-1.65,0-3,1.35-3,3c0,1.65,1.35,3,3,3c1.65,0,3-1.35,3-3  C18.5,14.85,17.15,13.5,15.5,13.5z M15.5,13.5c-1.65,0-3,1.35-3,3c0,1.65,1.35,3,3,3c1.65,0,3-1.35,3-3  C18.5,14.85,17.15,13.5,15.5,13.5z M15.5,4.5c-6.62,0-12,5.38-12,12s5.38,12,12,12s12-5.38,12-12S22.12,4.5,15.5,4.5z M15.5,24.5  c-4.41,0-8-3.59-8-8s3.59-8,8-8s8,3.59,8,8S19.91,24.5,15.5,24.5z M15.5,13.5c-1.65,0-3,1.35-3,3c0,1.65,1.35,3,3,3  c1.65,0,3-1.35,3-3C18.5,14.85,17.15,13.5,15.5,13.5z" class="fill-primary group-hover:fill-gray-100"></path>
+                                                                      <path class="st2" d="M15.5,8.5c-4.41,0-8,3.59-8,8s3.59,8,8,8s8-3.59,8-8S19.91,8.5,15.5,8.5z M15.5,19.5c-1.65,0-3-1.35-3-3  c0-1.65,1.35-3,3-3c1.65,0,3,1.35,3,3C18.5,18.15,17.15,19.5,15.5,19.5z" style="fill:#FFFFFF;"></path>
+                                                                      <path class="st0" d="M15.5,4C8.6,4,3,9.6,3,16.5C3,23.4,8.6,29,15.5,29C22.4,29,28,23.4,28,16.5C28,9.6,22.4,4,15.5,4z M15.5,28  C9.16,28,4,22.84,4,16.5S9.16,5,15.5,5S27,10.16,27,16.5S21.84,28,15.5,28z M15.5,8C10.81,8,7,11.81,7,16.5  c0,4.689,3.81,8.5,8.5,8.5c4.689,0,8.5-3.811,8.5-8.5C24,11.81,20.189,8,15.5,8z M15.5,24C11.36,24,8,20.641,8,16.5  C8,12.36,11.36,9,15.5,9c4.141,0,7.5,3.36,7.5,7.5C23,20.641,19.641,24,15.5,24z M15.5,13c-1.93,0-3.5,1.57-3.5,3.5  c0,1.93,1.57,3.5,3.5,3.5c1.93,0,3.5-1.57,3.5-3.5C19,14.57,17.43,13,15.5,13z M15.5,19c-1.38,0-2.5-1.12-2.5-2.5s1.12-2.5,2.5-2.5  s2.5,1.12,2.5,2.5S16.88,19,15.5,19z" style="fill:#4D5152;;"></path>
+                                                                 </svg>
+                                                            </span>
+                                                            <span class="text-start me-auto block">
+                                                                 <span class="text-gray-800 dark:text-white group-hover:text-white  font-semibold capitalize">Widget</span>
+                                                                 <span class="block pt-0 mt-0 text-gray-400 group-hover:text-white text-sm capitalize">Pages,Table,Chart</span>
+                                                            </span>
+                                                            <svg data-accordion-icon="" class="w-3 h-3 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                                                                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"></path>
+                                                            </svg>
+                                                       </button>
+                                                  </div>
+                                                  <div id="accordion-color-body-3" class="hidden" aria-labelledby="accordion-color-heading-3">
+                                                       <div class="px-12">
+                                                            <ul class="list-none space-y-2 py-2 menu-list user-menu">
+                                                                 <li>
+                                                                      <a href="widget-example.html" title="Widget example" class="text-gray-800 dark:text-white group-hover:text-white   capitalize hover:text-primary dark:hover:text-primary text-nowrap">Widget Example</a>
+                                                                 </li>
+                                                                 <li>
+                                                                      <a href="apex-chart.html" title="apex chart" class="text-gray-800 dark:text-white group-hover:text-white   capitalize hover:text-primary dark:hover:text-primary">Apex Chart</a>
+                                                                 </li>
+                                                                 <li>
+                                                                      <a href="price-plan.html" title="Price Plan" class="text-gray-800 dark:text-white group-hover:text-white   capitalize hover:text-primary dark:hover:text-primary">Price Plan</a>
+                                                                 </li>
+                                                                 <li>
+                                                                      <a href="profile-pages.html" title="Profile Pages" class="text-gray-800 dark:text-white group-hover:text-white   capitalize hover:text-primary dark:hover:text-primary">Profile Pages</a>
+                                                                 </li>
+                                                                 <li>
+                                                                      <a href="tables.html" title="Tables" class="text-gray-800 dark:text-white group-hover:text-white   capitalize hover:text-primary dark:hover:text-primary">Tables</a>
+                                                                 </li>
+                                                                 <li>
+                                                                      <a href="todo.list.html" title="Todo List" class="text-gray-800 dark:text-white group-hover:text-white   capitalize hover:text-primary dark:hover:text-primary">Todo List</a>
+                                                                 </li>
+                                                                 <li>
+                                                                      <a href="support-ticket.html" title="Support Ticket" class="text-gray-800 dark:text-white group-hover:text-white   capitalize hover:text-primary dark:hover:text-primary">Support Ticket</a>
+                                                                 </li>
+                                                            </ul>
+                                                       </div>
+                                                  </div>
+                                             </div>
+                                        </div>
+                                   </div>
+                              </div>
+                         </nav>
+                         <!-- sub menu @ download app -->
+                         <div x-show="currentSidebarTab == 'messagesTab'" class="px-4 py-6 overflow-y-auto h-full  scroll-smooth focus:scroll-auto no-scrollbar  scrollbar-hide menu-list user-menu">
+                              <div class="flex justify-start"></div>
+                              <p class="text-xl text-center bg-clip-text text-transparent bg-gradient-to-r from-primary-500 to-secondary-500 font-b"></p>
+                              <div class="grid grid-cols-1 gap-4">
+                                   <div class="border border-gray-200 dark:border-gray-700 rounded-lg">
+                                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#000000" class="w-full dark:fill-gray-100 hover:animate-pulse">
+                                             <g stroke-width="0"></g>
+                                             <g stroke-linecap="round" stroke-linejoin="round"></g>
+                                             <g>
+                                                  <path d="M3 9h6V3H3zm1-5h4v4H4zm1 1h2v2H5zm10 4h6V3h-6zm1-5h4v4h-4zm1 1h2v2h-2zM3 21h6v-6H3zm1-5h4v4H4zm1 1h2v2H5zm15 2h1v2h-2v-3h1zm0-3h1v1h-1zm0-1v1h-1v-1zm-10 2h1v4h-1v-4zm-4-7v2H4v-1H3v-1h3zm4-3h1v1h-1zm3-3v2h-1V3h2v1zm-3 0h1v1h-1zm10 8h1v2h-2v-1h1zm-1-2v1h-2v2h-2v-1h1v-2h3zm-7 4h-1v-1h-1v-1h2v2zm6 2h1v1h-1zm2-5v1h-1v-1zm-9 3v1h-1v-1zm6 5h1v2h-2v-2zm-3 0h1v1h-1v1h-2v-1h1v-1zm0-1v-1h2v1zm0-5h1v3h-1v1h-1v1h-1v-2h-1v-1h3v-1h-1v-1zm-9 0v1H4v-1zm12 4h-1v-1h1zm1-2h-2v-1h2zM8 10h1v1H8v1h1v2H8v-1H7v1H6v-2h1v-2zm3 0V8h3v3h-2v-1h1V9h-1v1zm0-4h1v1h-1zm-1 4h1v1h-1zm3-3V6h1v1z"></path>
+                                                  <path fill="none" d="M0 0h24v24H0z"></path>
+                                             </g>
+                                        </svg>
+                                   </div>
+                                   <div class="divide-y divide-solid divide-gray-200 dark:divider-gray-700 border border-gray-200 dark:border-gray-700 rounded-t-lg menu-list user-menu">
+                                        <!-- salaryslip -->
+                                        <a href="salaryslip.html" title="salaryslip" class="grid grid-cols-5 gap-2 py-3">
+                                             <div class="text- text-[#76808F]">
+                                                  <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 24 24" class="mx-auto">
+                                                       <path xmlns="http://www.w3.org/2000/svg" d="M20,20c0,1.104-0.896,2-2,2H6c-1.104,0-2-0.896-2-2V4c0-1.104,0.896-2,2-2h8l6,6V20z" style="fill:var(--primary-color);" data-st="fill:var(--chart-color4);"></path>
+                                                       <path xmlns="http://www.w3.org/2000/svg" class="st0" d="M16,8c-1.1,0-1.99-0.9-1.99-2L14,2H6C4.9,2,4,2.9,4,4v16c0,1.1,0.9,2,2,2h1v-1.25C7,19.09,10.33,18,12,18  s5,1.09,5,2.75V22h1c1.1,0,2-0.9,2-2V8H16z M12,17c-1.66,0-3-1.34-3-3s1.34-3,3-3s3,1.34,3,3S13.66,17,12,17z"></path>
+                                                  </svg>
+                                             </div>
+                                             <div class="col-span-4">
+                                                  <div class="    transition-colors rounded-lg group    text-[#76808F]">
+                                                       <span class="text-gray-800 dark:text-white  font-semibold capitalize block group-hover:text-primary">Salaryslip</span>
+                                                       <span class="divide-black pt-0 mt-0 text-gray-400 text-sm capitalize block ">Simpale Salaryslip</span>
+                                                  </div>
+                                             </div>
+                                        </a>
+                                        <!-- documentation -->
+                                        <a href="documentation.html" title="documentation" class="grid grid-cols-5 gap-2 py-3">
+                                             <div class="text- text-[#76808F]">
+                                                  <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 32 32" class="mx-auto">
+                                                       <path xmlns="http://www.w3.org/2000/svg" d="M25.5,9.78V28.5c0,0.56-0.44,1-1,1h-17c-0.56,0-1-0.44-1-1v-25c0-0.55,0.45-1,1-1h10.72  L25.5,9.78z" style="fill:var(--primary-color);" data-st="fill:var(--chart-color4);"></path>
+                                                       <path xmlns="http://www.w3.org/2000/svg" class="st0" d="M19.5,9.5c-0.561,0-1-0.439-1-1V2.793L25.207,9.5H19.5z"></path>
+                                                       <path xmlns="http://www.w3.org/2000/svg" class="st0" d="M19,16c0-2.65,0.54-4,2-4c0.98,0,1.7,0.63,2,1.83l-0.89,0.6C21.92,13.49,21.43,13,21,13c-0.62,0-1,1.01-1,3  s0.38,3,1,3c0.43,0,0.92-0.49,1.11-1.43l0.89,0.6c-0.3,1.2-1.02,1.83-2,1.83C19.54,20,19,18.65,19,16z M18,16c0,3-0.9,4-2,4  c-1.1,0-2-1-2-4s0.9-4,2-4C17.1,12,18,13,18,16z M17,16c0-0.7,0-3-1-3s-1,2.3-1,3s0,3,1,3S17,16.7,17,16z M13,16.04  c0,2.88-0.8,3.96-2.4,3.96C9.8,20,9,20,9,20v-8c0,0,0.8,0,1.6,0C12.2,12,13,13.15,13,16.04z M12,16.03c0-2.17-0.52-3.03-1.33-3.03  c-0.4,0-0.67,0-0.67,0v6c0,0,0.27,0,0.67,0C11.48,19,12,18.2,12,16.03z M26,10v18.5c0,0.828-0.672,1.5-1.5,1.5h-17  C6.672,30,6,29.328,6,28.5v-25C6,2.672,6.672,2,7.5,2H18c0.621,0,0.646,0.232,1,0.586L25.414,9C25.768,9.354,26,9.368,26,10z   M19,8.5C19,8.776,19.224,9,19.5,9c0,0,2.639,0,4.5,0l-5-5V8.5z M25,10h-5.5C18.672,10,18,9.328,18,8.5V3c0,0-9.5,0-10.5,0  C7.225,3,7,3.224,7,3.5v25C7,28.776,7.225,29,7.5,29h17c0.275,0,0.5-0.224,0.5-0.5C25,28,25,10,25,10z"></path>
+                                                  </svg>
+                                             </div>
+                                             <div class="col-span-4">
+                                                  <div class="    transition-colors rounded-lg group    text-[#76808F]">
+                                                       <span class="text-gray-800 dark:text-white  font-semibold capitalize block group-hover:text-primary">Documentation</span>
+                                                       <span class="divide-black pt-0 mt-0 text-gray-400 text-sm capitalize block ">how to install</span>
+                                                  </div>
+                                             </div>
+                                        </a>
+
+                                        <div id="accordion-two " data-accordion="collapse" class="menu-list user-menu py-3">
+                                             <!-- form input-->
+                                             <div class="accordian-wraper mt-2">
+                                                  <div id="accordion-two-heading-1">
+                                                       <div class="flex items-center justify-start w-full    rtl:text-right  gap-3 pe-2  transition-twos rounded-lg group bg-transparent cursor-pointer" data-accordion-target="#accordion-two-body-1" aria-expanded="false" aria-controls="accordion-two-body-1">
+                                                            <span aria-hidden="true" class="  transition-twos ded-lg  group-hover:text-white ms-2 mb-4">
+                                                                 <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 24 24" class="mx-auto">
+                                                                      <rect xmlns="http://www.w3.org/2000/svg" class="st2" width="24" height="24" style="fill:none;;" fill="none"></rect>
+                                                                      <path xmlns="http://www.w3.org/2000/svg" d="M13,1.07V9h7C20,4.92,16.95,1.56,13,1.07z M4,15c0,4.42,3.58,8,8,8s8-3.58,8-8v-4H4V15z   M11,1.07C7.05,1.56,4,4.92,4,9h7V1.07z" style="fill:var(--primary-color);" data-st="fill:var(--chart-color4);"></path>
+                                                                      <path xmlns="http://www.w3.org/2000/svg" class="st0" d="M13,1.07V9h7C20,4.92,16.95,1.56,13,1.07z M11,1.07C7.05,1.56,4,4.92,4,9h7V1.07z" style="opacity:0.2;fill:#FFFFFF;;" fill="rgb(255, 255, 255)"></path>
+                                                                      <path xmlns="http://www.w3.org/2000/svg" class="st0" d="M6,15c-1.66,0-2.491,0.82-2.941,2.418C2.628,18.939,2.625,19.625,1,20.407C1.92,21.38,3.49,22,5,22  c2.21,0,4-1.563,4-3.719C9,16.389,7.66,15,6,15z M21.49,5C20,7,17.96,10.04,16,12c-1.48,1.48-5.48,3.93-5.48,3.93L8.07,13.48  c0,0,2.45-4,3.93-5.48c1.96-1.96,5-4,7-5.48c0.78-0.58,1.8-0.69,2.49,0C22.17,3.2,22.06,4.22,21.49,5z"></path>
+                                                                      <path xmlns="http://www.w3.org/2000/svg" class="st0" d="M16,12c-1.479,1.48-5.477,3.927-5.477,3.927l-2.449-2.45c0,0,2.445-3.998,3.926-5.477L16,12z"></path>
+                                                                 </svg>
+                                                            </span>
+                                                            <div class="text-start me-auto block ">
+                                                                 <h6 class="text-gray-800 dark:text-white group-hover:text-primary font-semibold capitalize text-nowrap truncate">UI Components</h6>
+                                                                 <span class="block pt-0 mt-0 text-gray-400  text-sm capitalize text-nowrap truncate">Tailwind Components</span>
+                                                            </div>
+                                                            <svg class="w-3 h-3 rotate-180 shrink-0 block me-4 dark:text-white dark:fill-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 6">
+                                                                 <path stroke="currenttwo" stroke-linecap="round" stroke-linejoin="round" d="M9 5 5 1 1 5"></path>
+                                                            </svg>
+                                                       </div>
+                                                  </div>
+                                                  <div id="accordion-two-body-1" class="hidden" aria-labelledby="accordion-two-heading-1">
+                                                       <div class="px-12">
+                                                            <ul class="list-none space-y-2 py-2">
+                                                                 <li>
+                                                                      <a href="page-sections.html" title="Page Sections" class="text-gray-800 dark:text-white group-hover:text-white  capitalize hover:text-primary dark:hover:text-primary">Page Sections</a>
+                                                                 </li>
+                                                                 <li>
+                                                                      <a href="elements.html" title="Elements" class="text-gray-800 dark:text-white group-hover:text-white  capitalize hover:text-primary dark:hover:text-primary">Elements</a>
+                                                                 </li>
+                                                                 <li>
+                                                                      <a href="data-display.html" title="Data Display" class="text-gray-800 dark:text-white group-hover:text-white  capitalize hover:text-primary dark:hover:text-primary text-nowrap">Data Display</a>
+                                                                 </li>
+                                                                 <li>
+                                                                      <a href="lists.html" title=" Lists" class="text-gray-800 dark:text-white group-hover:text-white  capitalize hover:text-primary dark:hover:text-primary text-nowrap">Lists</a>
+                                                                 </li>
+
+                                                                 <li>
+                                                                      <a href="navigation.html" title="Navigation" class="text-gray-800 dark:text-white group-hover:text-white  capitalize hover:text-primary dark:hover:text-primary text-nowrap">Navigation</a>
+                                                                 </li>
+                                                                 <li>
+                                                                      <a href="overlays.html" title="Overlays" class="text-gray-800 dark:text-white group-hover:text-white  capitalize hover:text-primary dark:hover:text-primary text-nowrap">Overlays</a>
+                                                                 </li>
+                                                                 <li>
+                                                                      <a href="components.html" title="Components" class="text-gray-800 dark:text-white group-hover:text-white  capitalize hover:text-primary dark:hover:text-primary text-nowrap">Components</a>
+                                                                 </li>
+                                                            </ul>
+                                                       </div>
+                                                  </div>
+                                             </div>
+                                        </div>
+                                        <div id="accordion-three" data-accordion="collapse" class="menu-list user-menu py-3">
+                                             <!-- form input-->
+                                             <div class="accordian-wraper mt-2">
+                                                  <div id="accordion-two-heading-1">
+                                                       <div class="flex items-center justify-start w-full    rtl:text-right  gap-3 pe-2  transition-twos rounded-lg group bg-transparent cursor-pointer" data-accordion-target="#accordion-three-body-1" aria-expanded="false" aria-controls="accordion-three-body-1">
+                                                            <span aria-hidden="true" class="  transition-twos ded-lg  group-hover:text-white ms-2 mb-4">
+                                                                 <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 38 38">
+                                                                      <rect xmlns="http://www.w3.org/2000/svg" id="268154936_shock_x5F_color_grid" x="10" y="18" width="24" height="18" style="fill:var(--primary-color);" data-st="fill:var(--chart-color4);"></rect>
+                                                                      <path xmlns="http://www.w3.org/2000/svg" class="st0" d="M34,36H4V14h6v-3c0-4.962,4.038-9,9-9c4.963,0,9,4.038,9,9v3h6V36z M6,34h26V16H14v-2h12v-3c0-3.86-3.141-7-7-7  c-3.86,0-7,3.14-7,7v5H6V34z M21.829,29.242L19,26.414l-2.829,2.828l-1.414-1.414L17.586,25l-2.828-2.828l1.414-1.414L19,23.586  l2.829-2.828l1.414,1.414L20.415,25l2.828,2.828L21.829,29.242z"></path>
+                                                                 </svg>
+                                                            </span>
+                                                            <div class="text-start me-auto block ">
+                                                                 <h6 class="text-gray-800 dark:text-white group-hover:text-primary font-semibold capitalize text-nowrap truncate">Authentication</h6>
+                                                                 <span class="block pt-0 mt-0 text-gray-400  text-sm capitalize text-nowrap truncate">All AuthPage</span>
+                                                            </div>
+                                                            <svg class="w-3 h-3 rotate-180 shrink-0 block me-4 dark:text-white dark:fill-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 6">
+                                                                 <path stroke="currenttwo" stroke-linecap="round" stroke-linejoin="round" d="M9 5 5 1 1 5"></path>
+                                                            </svg>
+                                                       </div>
+                                                  </div>
+                                                  <div id="accordion-three-body-1" class="hidden" aria-labelledby="accordion-two-heading-1">
+                                                       <div class="px-12">
+                                                            <ul class="list-none space-y-2 py-2">
+                                                                 <li>
+                                                                      <a href="auth-login.html" title="Sign in" class="text-gray-800 dark:text-white group-hover:text-white capitalize hover:text-primary dark:hover:text-primary">Sign In</a>
+                                                                 </li>
+                                                                 <li>
+                                                                      <a href="auth-signup.html" title="Sign Up" class="text-gray-800 dark:text-white group-hover:text-white capitalize hover:text-primary dark:hover:text-primary">Sign Up</a>
+                                                                 </li>
+                                                                 <li>
+                                                                      <a href="auth-password-reset.html" title="Password Reset" class="text-gray-800 dark:text-white group-hover:text-white capitalize hover:text-primary dark:hover:text-primary text-nowrap">Password Reset</a>
+                                                                 </li>
+                                                                 <li>
+                                                                      <a href="auth-two-step.html" title="Two Step Authentication" class="text-gray-800 dark:text-white group-hover:text-white capitalize hover:text-primary dark:hover:text-primary text-nowrap">2 Step Authentication</a>
+                                                                 </li>
+
+                                                                 <li>
+                                                                      <a href="404.html" title="404" class="text-gray-800 dark:text-white group-hover:text-white capitalize hover:text-primary dark:hover:text-primary text-nowrap">404</a>
+                                                                 </li>
+                                                            </ul>
+                                                       </div>
+                                                  </div>
+                                             </div>
+                                        </div>
+
+                                        <!-- expenses -->
+                                        <a href="expenses.html" title="expenses" class="grid grid-cols-5 gap-2 py-3">
+                                             <div class="text- text-[#76808F]">
+                                                  <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 38 38" class="mx-auto">
+                                                       <circle xmlns="http://www.w3.org/2000/svg" class="stshockcolor" cx="19" cy="19" r="11" style="fill:var(--primary-color);" data-st="fill:var(--chart-color4);"></circle>
+                                                       <path xmlns="http://www.w3.org/2000/svg" class="st0" d="M36,19c0,8.35-6.05,15.31-14,16.73V33.7c6.84-1.391,12-7.46,12-14.7c0-8.27-6.73-15-15-15C10.73,4,4,10.73,4,19  c0,8.27,6.73,15,15,15c0.34,0,0.67-0.01,1-0.04v2.01C19.67,35.99,19.34,36,19,36C9.63,36,2,28.37,2,19S9.63,2,19,2S36,9.63,36,19z   M19.257,17.588C15.516,16.591,15,15.487,15,14.443c0-1.43,1.4-2.185,3-2.383v3.008c0.412,0.175,0.973,0.375,1.772,0.587  c0.08,0.021,0.149,0.046,0.228,0.068v-3.596c1.726,0.359,3,1.504,3,2.872h2c0-2.442-2.159-4.478-5-4.912V8h-2v2.059  c-2.979,0.285-5,1.998-5,4.384c0,3.126,2.903,4.321,5.743,5.078C20.686,20.037,23,21.074,23,23.085c0,1.611-1.107,2.647-3,2.868  v-3.839c-0.468-0.244-1.069-0.475-1.771-0.661c-0.07-0.019-0.152-0.041-0.229-0.062v4.456c-1.692-0.393-3-1.549-3-2.848h-2  c0,2.424,2.153,4.448,5,4.903V30h2v-2.036c3.445-0.305,5-2.601,5-4.879C25,21.273,24.004,18.849,19.257,17.588z"></path>
+                                                  </svg>
+                                             </div>
+                                             <div class="col-span-4">
+                                                  <div class="    transition-colors rounded-lg group    text-[#76808F]">
+                                                       <span class="text-gray-800 dark:text-white  font-semibold capitalize block group-hover:text-primary">expenses</span>
+                                                       <span class="divide-black pt-0 mt-0 text-gray-400 text-sm capitalize block ">expenses list</span>
+                                                  </div>
+                                             </div>
+                                        </a>
+                                        <!-- changelog -->
+                                        <a href="changelog.html" title="changelog" class="grid grid-cols-5 gap-2 py-3">
+                                             <div class="text- text-[#76808F]">
+                                                  <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 24 24" class="mx-auto">
+                                                       <rect xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"></rect>
+                                                       <polygon xmlns="http://www.w3.org/2000/svg" class="st0" points="22,6 22,12 20,12 20,9.42 13,16.41 8.95,12.36 2.65,17.76 1.35,16.24 9.05,9.64   13,13.59 18.58,8 16,8 16,6 "></polygon>
+                                                       <polygon xmlns="http://www.w3.org/2000/svg" class="fill-primary" points="11.91,12.5 10.58,13.99 8.95,12.36 2.65,17.76 1.35,16.24 9.05,9.64 "></polygon>
+                                                  </svg>
+                                             </div>
+                                             <div class="col-span-4">
+                                                  <div class="    transition-colors rounded-lg group    text-[#76808F]">
+                                                       <span class="text-gray-800 dark:text-white  font-semibold capitalize block group-hover:text-primary">Changelog</span>
+                                                       <span class="divide-black pt-0 mt-0 text-gray-400 text-sm capitalize block ">changelog update</span>
+                                                  </div>
+                                             </div>
+                                        </a>
+                                        <!-- invoises -->
+                                        <a href="invoices.html" title="invoises" class="grid grid-cols-5 gap-2 py-3">
+                                             <div class="text- text-[#76808F]">
+                                                  <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 38 38" class="mx-auto">
+                                                       <path xmlns="http://www.w3.org/2000/svg" d="M22,6h2c0.875,0,1.513,0.657,2,1.31V10h4.501L32,12v24H22V6z" style="fill:var(--primary-color);" data-st="fill:var(--chart-color4);"></path>
+                                                       <path xmlns="http://www.w3.org/2000/svg" class="st0" d="M10,14v18h18V14h-6v2h4v14h-6v-2.059c1.989-0.236,3-1.22,3-2.941c0-0.805-0.27-1.5-0.78-2.01  C21.226,21.998,19.654,22.003,19,22c-0.352-0.007-1.398,0.002-1.806-0.405C17.111,21.512,17,21.359,17,21c0-0.469,0-1,2-1  c1.122,0,1.788,0.205,2.297,0.709l1.406-1.422c-0.704-0.697-1.568-1.083-2.703-1.222V14H10z M18,18.059  c-1.988,0.236-3,1.221-3,2.941c0,0.805,0.271,1.5,0.781,2.01c0.994,0.992,2.543,0.989,3.22,0.99  c0.343-0.008,1.397-0.002,1.805,0.405C20.89,24.488,21,24.641,21,25c0,0.469,0,1-2,1c-1.121,0-1.787-0.205-2.297-0.709l-1.406,1.422  c0.705,0.697,1.568,1.083,2.703,1.222V30h-6V16h6V18.059z M30,14v20H8V4h15c0.46,0,1,0.26,1,1v3H12v2h12v2h7.99  c0,0-6.08-8.17-6.62-8.87C24.83,2.44,23.99,2,23,2H6v34h26V14H30z M26,7.31L28.01,10H26V7.31z"></path>
+                                                  </svg>
+                                             </div>
+                                             <div class="col-span-4">
+                                                  <div class="    transition-colors rounded-lg group    text-[#76808F]">
+                                                       <span class="text-gray-800 dark:text-white  font-semibold capitalize block group-hover:text-primary">invoices</span>
+                                                       <span class="divide-black pt-0 mt-0 text-gray-400 text-sm capitalize block ">email ,invoices</span>
+                                                  </div>
+                                             </div>
+                                        </a>
+                                   </div>
+                              </div>
+                              <button type="button" class="px-4 py-3  rounded-md  outline-none   transform active:scale-x-75 transition-transform  flex w-full border border-gray-200 dark:border-gray-700 my-2 text-center justify-center group">
+                                   <svg class="h-6 w-6 group-hover:animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                   </svg>
+                                   <span class="ml-2">Download App</span>
+                              </button>
+                         </div>
+                         <!-- Notifications-->
+                         <div x-show="currentSidebarTab == 'notificationsTab'" class="px-4 py-6">
+                              <h2 class="text-xl font-bold py-3">Notifications</h2>
+                              <!-- Card -->
+                              <div class="relative max-w-[340px] mx-auto   rounded-lg dark:bg-gray-700">
+                                   <!-- Card header -->
+                                   <header class="py-4 px-2  border rounded-t-lg border-gray-200 dark:border-gray-800">
+                                        <div class="flex justify-between items-center mb-3">
+                                             <!-- Image + name -->
+                                             <div class="flex items-center">
+                                                  <a class="inline-flex items-start mr-3" href="#0">
+                                                       <img class="rounded-full bg-gradient-to-r from-[#ff80b5] to-[#9089fc]" src="assets/images/xs/avatar1.jpg" width="48" height="48" alt="Lauren Marsano">
+                                                  </a>
+                                                  <div class="pr-1">
+                                                       <a class="inline-flex text-gray-800 hover:text-gray-900" href="#0">
+                                                            <h5 class=" leading-snug font-bold dark:text-white">Lauren Marsano</h5>
+                                                       </a>
+                                                       <a class="block text-sm font-medium hover:text-indigo-500" href="#0">@lauren.mars</a>
+                                                  </div>
+                                             </div>
+                                        </div>
+                                   </header>
+                                   <!-- Card body -->
+                                   <div class="py-3 pt-0 border  border-gray-200 dark:border-gray-800 border-t-0">
+                                        <div class="divide-y divide-gray-200 dark:divide-gray-800">
+                                             <!-- User -->
+                                             <div class="w-full text-left py-2 focus:outline-none focus-visible:bg-indigo-50">
+                                                  <div class="flex items-center mx-2">
+                                                       <img class="rounded-full items-start flex-shrink-0 mr-3" src="assets/images/xs/avatar2.jpg" width="32" height="32" alt="Marie Zulfikar">
+                                                       <div>
+                                                            <h4 class="text-sm font-semibold text-gray-800 dark:text-white text-start">Marie Zulfikar</h4>
+                                                            <span class="flex justify-between flex-wrap">
+                                                                 <span class="text-[13px] dark:text-white truncate overflow-hidden ">The video chat ended</span>
+                                                                 <span class="text-[13px] dark:text-white truncate overflow-hidden ">· 2hrs</span>
+                                                            </span>
+                                                       </div>
+                                                  </div>
+                                             </div>
+                                             <!-- User -->
+                                             <div class="w-full text-left py-2 focus:outline-none focus-visible:bg-indigo-50">
+                                                  <div class="flex items-center mx-2">
+                                                       <img class="rounded-full items-start flex-shrink-0 mr-3" src="assets/images/xs/avatar3.jpg" width="32" height="32" alt="Marie Zulfikar-3">
+                                                       <div>
+                                                            <h4 class="text-sm font-semibold text-gray-800  dark:text-white text-start">Nhu Cassel</h4>
+                                                            <span class="flex justify-between flex-wrap">
+                                                                 <span class="text-[13px]  dark:text-white truncate overflow-hidden ">Hello Lauren 👋,</span>
+                                                                 <span class="text-[13px]  dark:text-white truncate overflow-hidden ">· 24 Mar</span>
+                                                            </span>
+                                                       </div>
+                                                  </div>
+                                             </div>
+                                             <!-- User -->
+                                             <div class="w-full text-left py-2 focus:outline-none focus-visible:bg-indigo-50">
+                                                  <div class="flex items-center mx-2">
+                                                       <img class="rounded-full items-start flex-shrink-0 mr-3" src="assets/images/xs/avatar4.jpg" width="32" height="32" alt="Patrick Friedman">
+                                                       <div>
+                                                            <h4 class="text-sm font-semibold text-gray-800  dark:text-white text-start">Patrick Friedman</h4>
+                                                            <span class="flex justify-between flex-wrap">
+                                                                 <span class="text-[13px]  dark:text-white truncate overflow-hidden ">Yes, you’re right but… ·</span>
+                                                                 <span class="text-[13px]  dark:text-white truncate overflow-hidden ">14 Mar</span>
+                                                            </span>
+                                                       </div>
+                                                  </div>
+                                             </div>
+                                             <!-- User -->
+                                             <div class="w-full text-left py-2 focus:outline-none focus-visible:bg-indigo-50">
+                                                  <div class="flex items-center mx-2">
+                                                       <img class="rounded-full items-start flex-shrink-0 mr-3" src="assets/images/xs/avatar5.jpg" width="32" height="32" alt="Patrick Friedman-4">
+                                                       <div class="block">
+                                                            <h4 class="text-sm font-semibold text-gray-800  dark:text-white text-start">Byrne McKenzie</h4>
+                                                            <span class="flex justify-between flex-wrap">
+                                                                 <span class="text-[13px]  dark:text-white block truncate overflow-hidden ">Hey Lauren ✨, first of all… ·</span>
+                                                                 <span class="text-[13px]  dark:text-white block truncate overflow-hidden ">14 Mar</span>
+                                                            </span>
+                                                       </div>
+                                                  </div>
+                                             </div>
+                                             <!-- User -->
+                                             <div class="w-full text-left py-2 focus:outline-none focus-visible:bg-indigo-50">
+                                                  <div class="flex items-center mx-2">
+                                                       <img class="rounded-full items-start flex-shrink-0 mr-3" src="assets/images/xs/avatar6.jpg" width="32" height="32" alt="Patrick Friedman-5">
+                                                       <div class="block">
+                                                            <h4 class="text-sm font-semibold text-gray-800  dark:text-white text-start">Scott Micheal</h4>
+                                                            <span class="flex justify-between flex-wrap">
+                                                                 <span class="text-[13px]  dark:text-white block truncate overflow-hidden ">No way 🤙!</span>
+                                                                 <span class="text-[13px]  dark:text-white block truncate overflow-hidden ">11 Mar</span>
+                                                            </span>
+                                                       </div>
+                                                  </div>
+                                             </div>
+                                        </div>
+                                   </div>
+                                   <!-- Bottom right button -->
+                                   <div class="border  border-gray-200 dark:border-gray-800 border-t-0 py-4 px-2 rounded-b-lg">
+                                        <button class="w-full     text-sm font-medium text-white bg-primary hover:bg-primary rounded-full text-center px-3 py-2 shadow-sm focus:outline-none focus-visible:ring-2 flex justify-center">
+                                             <span>View All</span>
+                                        </button>
+                                   </div>
+                              </div>
+
+                              <!-- ****************************** -->
+                         </div>
+                    </div>
+               </aside>
+                    <!-- header  start-->
+                    <header style="z-index: 190;" class=" w-lvw md:ps-14 fixed  flex items-center justify-between flex-shrink-0 p-1 md:p-4  bg-white dark:bg-gray-800 shadow dark:shadow-lg  md:pr-4 border-b border-indigo-100 ">
+                         <!-- Logo -->
+                         <div class="flex items-center justify-start flex-shrink-0 ">
+                              <a href="index.html" class="flex items-center sm:ms-5">
+                                   <span class="text-transparent bg-clip-text bg-gradient-to-r to-gray-700 dark:to-white from-gray-700 dark:from-white me-2">
+                                        <i class="fa-brands fa-gg-circle text-3xl"></i>
+                                   </span>
+                                   <span class="text-2xl font-bold me-2 p-0 m-0">Cryptoon</span>
+                              </a>
+                         </div>
+                         <!-- search -->
+                         <div class="ms-auto ">
+                              <form class=" items-end ms-auto  mx-auto hidden md:flex">
+                                   <label for="voice-search" class="sr-only">Search</label>
+                                   <div class="relative w-full">
+                                        <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                             <svg class="w-4 h-4 text-gray-500 dark:text-gray-100 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                                                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"></path>
+                                             </svg>
+                                        </div>
+                                        <input type="text" id="voice-search" class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search" required="">
+                                        <button type="button" class="absolute inset-y-0 end-0 flex items-center pe-3 z-50">
+                                             <svg class="w-4 h-4 text-gray-500 dark:text-gray-100 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 20">
+                                                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7v3a5.006 5.006 0 0 1-5 5H6a5.006 5.006 0 0 1-5-5V7m7 9v3m-3 0h6M7 1h2a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3Z"></path>
+                                             </svg>
+                                        </button>
+                                   </div>
+                              </form>
+                         </div>
+                         <!-- menu-button -->
+                         <div class="flex items-center  ltr:ml-4 rtl:mr-4   gap-4">
+                              <!-- User menu -->
+                              <div class="relative flex items-center flex-shrink-0 p-2 sm:hidden menu-list user-menu" x-data="{ isOpen: false }">
+                                   <button @click="isOpen = !isOpen; $nextTick(() => {isOpen ? $refs.userMenu.focus() : null})" class="transition-opacity rounded-lg opacity-80 hover:opacity-100 focus:outline-none  focus:ring-indigo-600 focus:ring-offset-white focus:ring-offset-2">
+                                        <img class="w-8 h-8  rounded-full md:shadow-md" src="assets/images/xs/avatar1.jpg" alt="profile pic">
+                                        <span class="sr-only">User menu</span>
+                                   </button>
+                                   <div x-show="isOpen" @click.away="isOpen = false" @keydown.escape="isOpen = false" x-ref="userMenu" tabindex="-1" class="absolute w-64 py-1 px-2 mt-2 ltr:origin-top-left rtl:origin-top-right   bg-white dark:bg-gray-800 rounded-md shadow-lg ltr:-right-5 rtl:-left-5  top-14 focus:outline-none" role="menu" aria-orientation="vertical" aria-label="user menu">
+                                        <ul class="max-w-md divide-y divide-gray-200 dark:divide-gray-700 menu-list user-menu">
+                                             <li class="py-3 ">
+                                                  <a href="email:Johnquinn@gmail.com" title="Johnquinn@gmail.com" class="flex items-center space-x-4 rtl:space-x-reverse group">
+                                                       <span class="flex-shrink-0">
+                                                            <img class="w-8 h-8 rounded-full bg-gradient-to-tr from-primary-300 via-primary-400 to-primary-500" src="assets/images/xs/avatar16.jpg" alt="Neil image">
+                                                       </span>
+                                                       <span class="flex-1 min-w-0">
+                                                            <p class="text-sm font-medium text-gray-900 truncate dark:text-white ">John Quinn</p>
+                                                            <span class="text-sm text-gray-500 dark:text-gray-100 truncate  group-hover:text-primary">Johnquinn@gmail.com</span>
+                                                       </span>
+                                                  </a>
+                                             </li>
+                                             <li class="py-3 ">
+                                                  <a href="profile-pages.html" title="Profile" class="flex items-center space-x-4 rtl:space-x-reverse group">
+                                                       <span class="flex-shrink-0">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 38 38" class=" w-8 h-8 fill-gray-800 dark:fill-white">
+                                                                 <path xmlns="http://www.w3.org/2000/svg" d="M36.15,38H1.85l0.16-1.14c0.92-6.471,3.33-7.46,6.65-8.83c0.43-0.17,0.87-0.36,1.34-0.561  c0.19-0.08,0.38-0.17,0.58-0.26c1.32-0.61,2.14-1.05,2.64-1.45c0.18,0.48,0.47,1.13,0.93,1.78C15.03,28.78,16.53,30,19,30  c2.47,0,3.97-1.22,4.85-2.46c0.46-0.65,0.75-1.3,0.931-1.78c0.5,0.4,1.319,0.84,2.64,1.45c0.2,0.09,0.39,0.17,0.58,0.26  c0.47,0.2,0.91,0.391,1.34,0.561c3.32,1.37,5.73,2.359,6.65,8.83L36.15,38z M20,13v4h-2v-4H20z" style="fill:var(--primary-color);" data-st="fill:var(--chart-color4);"></path>
+                                                                 <path xmlns="http://www.w3.org/2000/svg" class="st0" d="M21.67,17.34C21.22,18.27,20.29,19,19,19s-2.22-0.73-2.67-1.66l-1.79,0.891C15.31,19.78,16.88,21,19,21  s3.69-1.22,4.46-2.77L21.67,17.34z M15,10.85c-0.61,0-1.1,0.38-1.1,1.65s0.49,1.65,1.1,1.65s1.1-0.38,1.1-1.65S15.61,10.85,15,10.85  z M23,10.85c-0.61,0-1.1,0.38-1.1,1.65s0.489,1.65,1.1,1.65s1.1-0.38,1.1-1.65S23.61,10.85,23,10.85z M35.99,36.86  c-0.92-6.471-3.33-7.46-6.65-8.83c-0.43-0.17-0.87-0.36-1.34-0.561c-0.19-0.09-0.38-0.17-0.58-0.26c-1.32-0.61-2.14-1.05-2.64-1.45  c-0.521-0.42-0.7-0.8-0.761-1.29C26.55,22.74,28,19.8,28,17V4.56l-1.18,0.21C26.1,4.91,25.58,5,25.05,5  c-1.439,0-2.37-0.24-3.35-0.49C20.71,4.26,19.68,4,18.21,4c-1.54,0-2.94,0.69-3.83,1.9l1.61,1.18C16.5,6.39,17.31,6,18.21,6  c1.22,0,2.08,0.22,3,0.45C22.22,6.71,23.36,7,25.05,7c0.32,0,0.63-0.02,0.95-0.06V17c0,3.44-2.62,7-7,7s-7-3.56-7-7V6.29  C12.23,5.59,13.61,2,18.21,2c1.61,0,2.76,0.28,3.88,0.55C23.06,2.78,23.98,3,25.05,3C26.12,3,27.19,2.74,28,2.47V0.34  C27.34,0.61,26.17,1,25.05,1c-0.83,0-1.6-0.18-2.49-0.4C21.38,0.32,20.05,0,18.21,0c-5.24,0-7.64,3.86-8.18,5.89L10,17  c0,2.8,1.45,5.74,3.98,7.47c-0.06,0.49-0.24,0.87-0.76,1.29c-0.5,0.4-1.32,0.84-2.64,1.45c-0.2,0.09-0.39,0.18-0.58,0.26  c-0.47,0.2-0.91,0.391-1.34,0.561c-3.32,1.37-5.73,2.359-6.65,8.83L1.85,38h34.3L35.99,36.86z M4.18,36c0.81-4.3,2.28-4.9,5.24-6.12  c0.62-0.25,1.29-0.53,2-0.86c1.09-0.5,2.01-0.949,2.73-1.479c0.8-0.56,1.36-1.22,1.64-2.12C16.76,25.78,17.83,26,19,26  s2.24-0.22,3.21-0.58c0.28,0.9,0.84,1.561,1.64,2.12c0.721,0.53,1.641,0.979,2.73,1.479c0.71,0.33,1.38,0.61,2,0.86  c2.96,1.22,4.43,1.83,5.24,6.12H4.18z"></path>
+                                                            </svg>
+                                                       </span>
+                                                       <span class="text-sm font-medium text-gray-900 truncate dark:text-white group-hover:text-primary ">Profile Page</span>
+                                                  </a>
+                                             </li>
+                                             <li class="py-3 ">
+                                                  <a href="security.html" title="security" class="flex items-center space-x-4 rtl:space-x-reverse group">
+                                                       <span class="flex-shrink-0">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 32 32" class="me-3">
+                                                                 <path xmlns="http://www.w3.org/2000/svg" d="M15.5,27.482C5.677,24.8,4.625,10.371,4.513,7.497C11.326,7.402,14.5,5.443,15.5,4.661  c0.999,0.782,4.174,2.742,10.986,2.836C26.375,10.371,25.323,24.8,15.5,27.482z" style="fill:var(--primary-color);" data-st="fill:var(--chart-color4);"></path>
+                                                                 <path xmlns="http://www.w3.org/2000/svg" class="st2" d="M14.13,21.5c-0.801,0-1.553-0.311-2.116-0.873c-0.57-0.57-0.883-1.327-0.881-2.132  c0.001-0.8,0.314-1.55,0.879-2.11c0.555-0.563,1.297-0.876,2.093-0.885c0.131-0.001,0.256-0.054,0.348-0.146l4.63-4.63  c0.388-0.38,0.879-0.583,1.416-0.583s1.028,0.203,1.42,0.587c0.373,0.373,0.58,0.875,0.58,1.413c0,0.531-0.207,1.03-0.584,1.406  l-4.64,4.641c-0.094,0.095-0.146,0.222-0.146,0.354c0,0.782-0.311,1.522-0.873,2.087C15.693,21.189,14.938,21.5,14.13,21.5z"></path>
+                                                                 <path xmlns="http://www.w3.org/2000/svg" class="st0" d="M15.5,4c0,0-2.875,3-11.5,3c0,0,0,18,11.5,21C27,25,27,7,27,7C18.375,7,15.5,4,15.5,4z M15.5,26.984  C6.567,24.43,5.217,11.608,5.015,7.965C11.052,7.797,14.213,6.15,15.5,5.251c1.287,0.899,4.448,2.545,10.484,2.713  C25.782,11.608,24.434,24.43,15.5,26.984z M22.27,10.37c-0.479-0.47-1.1-0.73-1.77-0.73s-1.29,0.261-1.77,0.73L14.1,15  c-0.92,0.01-1.79,0.37-2.44,1.03c-1.37,1.358-1.37,3.579,0,4.95c0.66,0.66,1.54,1.02,2.47,1.02c0.94,0,1.82-0.359,2.479-1.02  c0.66-0.66,1.021-1.53,1.021-2.44l4.64-4.64C22.74,13.43,23,12.81,23,12.14C23,11.47,22.74,10.84,22.27,10.37z M21.561,13.2  l-4.949,4.95c0.1,0.75-0.13,1.539-0.71,2.119C15.41,20.76,14.77,21,14.13,21c-0.64,0-1.28-0.24-1.76-0.73  c-0.98-0.979-0.98-2.56,0-3.539c0.49-0.489,1.12-0.729,1.76-0.729c0.12,0,0.24,0.01,0.36,0.03l4.949-4.95  c0.291-0.3,0.681-0.44,1.061-0.44s0.77,0.141,1.061,0.44C22.15,11.66,22.15,12.61,21.561,13.2z M19.79,12.14l0.71,0.7l-5.02,5.021  c0.27,0.56,0.18,1.238-0.29,1.699c-0.58,0.59-1.53,0.59-2.12,0c-0.58-0.58-0.58-1.529,0-2.119c0.47-0.461,1.16-0.562,1.71-0.291  L19.79,12.14z M16,11H9v-1h7V11z M14,13H9v-1h5V13z"></path>
+                                                            </svg>
+                                                       </span>
+                                                       <span class="text-sm font-medium text-gray-900 truncate dark:text-white group-hover:text-primary ">Security</span>
+                                                  </a>
+                                             </li>
+                                             <li class="py-3 ">
+                                                  <a href="Identification.html" title="Identification" class="flex items-center space-x-4 rtl:space-x-reverse group">
+                                                       <span class="flex-shrink-0">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 24 24" class="me-3">
+                                                                 <path xmlns="http://www.w3.org/2000/svg" d="M4,12c0-4.418,3.582-8,8-8s8,3.582,8,8s-3.582,8-8,8S4,16.418,4,12z" style="fill:var(--primary-color);" data-st="fill:var(--chart-color4);"></path>
+                                                                 <path xmlns="http://www.w3.org/2000/svg" style="opacity:0.7;" d="M12,17.25c-1.689,0-3.265-0.909-4.113-2.372l1.298-0.752C9.766,15.128,10.844,15.75,12,15.75  c1.162,0,2.244-0.628,2.823-1.639l1.301,0.746C15.279,16.333,13.699,17.25,12,17.25z M8.5,12c0.552,0,1-0.672,1-1.5S9.052,9,8.5,9  s-1,0.672-1,1.5S7.948,12,8.5,12z M15.5,12c0.552,0,1-0.672,1-1.5S16.052,9,15.5,9c-0.552,0-1,0.672-1,1.5S14.948,12,15.5,12z"></path>
+                                                                 <path xmlns="http://www.w3.org/2000/svg" class="st0" d="M4,6H2V2h4v2H4V6z M22,2h-4v2h2v2h2V2z M6,20H4v-2H2v4h4V20z M5,11H2v2h3V11z   M22,11h-3v2h3V11z M13,19h-2v3h2V19z M13,2h-2v3h2V2z M22,18h-2v2h-2v2h4V18z"></path>
+                                                            </svg>
+                                                       </span>
+                                                       <span class="text-sm font-medium text-gray-900 truncate dark:text-white group-hover:text-primary ">Identification</span>
+                                                  </a>
+                                             </li>
+                                             <li class="py-3 ">
+                                                  <a href="referral.html" title="Referral" class="flex items-center space-x-4 rtl:space-x-reverse group">
+                                                       <div class="flex-shrink-0">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 32 32" class="me-3">
+                                                                 <path xmlns="http://www.w3.org/2000/svg" d="M15,5v12c0,0,0,2-2,2H5c0,0-2,0-2-2L3.01,4.89C3.04,4.46,3.29,3,5,3h8C13,3,15,3,15,5z   M27,13h-8c-1.71,0-1.96,1.46-1.99,1.89L17,27c0,2,2,2,2,2h8c2,0,2-2,2-2V15C29,13,27,13,27,13z" style="fill:var(--primary-color);" data-st="fill:var(--chart-color4);"></path>
+                                                                 <path xmlns="http://www.w3.org/2000/svg" class="st0" d="M13,3H5C3.29,3,3.04,4.46,3.01,4.89L3,17c0,2,2,2,2,2h8c2,0,2-2,2-2V5C15,3,13,3,13,3z M9,12.5  c-1.93,0-3.5-1.57-3.5-3.5S7.07,5.5,9,5.5s3.5,1.57,3.5,3.5S10.93,12.5,9,12.5z"></path>
+                                                                 <path xmlns="http://www.w3.org/2000/svg" class="st0" d="M14,16.12l0.99,0.99C14.96,17.54,14.71,19,13,19H5c0,0-2,0-2-2V5c0,0,0-2,2-2h8c0,0,2,0,2,2v7.88l-1-1V5  c0-0.8-0.55-0.99-1.01-1H5C4.19,4,4.01,4.55,4,5.01V17c0,0.81,0.55,0.99,1.01,1H13c0.81,0,0.99-0.55,1-1.01V16.12z M27,13h-8  c-1.71,0-1.96,1.46-1.99,1.89L18,15.88v-0.87c0.01-0.46,0.19-1.01,1-1.01h7.99c0.46,0.01,1.01,0.2,1.01,1v11.99  C27.99,27.45,27.81,28,27,28h-7.99C18.55,27.99,18,27.81,18,27v-6.88l-1-1V27c0,2,2,2,2,2h8c2,0,2-2,2-2V15C29,13,27,13,27,13z   M23,20h1v4h-4v-1h2.3L11.45,12.15C10.77,12.69,9.92,13,9,13c-2.21,0-4-1.79-4-4s1.79-4,4-4s4,1.79,4,4c0,0.92-0.31,1.77-0.85,2.45  L23,22.3V20z M12,9c0-1.65-1.35-3-3-3S6,7.35,6,9s1.35,3,3,3c0.64,0,1.25-0.21,1.74-0.56L9.15,9.85l0.7-0.7l1.59,1.59  C11.79,10.25,12,9.64,12,9z M22,26h4v-4h-1v3h-3V26z"></path>
+                                                            </svg>
+                                                       </div>
+                                                       <span class="text-sm font-medium text-gray-900 truncate dark:text-white group-hover:text-primary ">Referral</span>
+                                                  </a>
+                                             </li>
+                                             <li class="py-3 ">
+                                                  <a href="coupons.html" title="Reward Center" class="flex items-center space-x-4 rtl:space-x-reverse group">
+                                                       <span class="flex-shrink-0">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 38 38" class="me-3">
+                                                                 <rect xmlns="http://www.w3.org/2000/svg" x="6" y="10" width="26" height="18" style="fill:var(--primary-color);" data-st="fill:var(--chart-color4);"></rect>
+                                                                 <path xmlns="http://www.w3.org/2000/svg" class="st0" d="M12,18H8v2h4V18z M20,26h-2v-2.056c-1.14-0.138-1.996-0.532-2.703-1.231l1.406-1.422  C17.212,21.795,17.878,22,19,22c0.02,0,2-0.012,2-1c0-0.438-0.143-0.649-0.545-0.809C19.968,19.999,19.329,20,19,20  c-0.421,0.007-1.349,0.001-2.19-0.332C15.643,19.207,15,18.26,15,17c0-1.723,1.388-2.654,3-2.919V12h2v2.056  c1.14,0.137,1.996,0.532,2.703,1.231l-1.406,1.422C20.787,16.206,20.122,16,19,16c-0.02,0-2,0.011-2,1  c0,0.438,0.143,0.649,0.545,0.809C18.032,18.001,18.688,18.002,19,18c0.44,0.012,1.349,0,2.19,0.332C22.357,18.793,23,19.74,23,21  c0,1.723-1.388,2.654-3,2.92V26z M12,30h6v2h-6V30z M20,30h6v2h-6V30z M28,30h6v2h-6V30z M4,30h6v2H4V30z M12,6h6v2h-6V6z M20,6h6v2  h-6V6z M28,6h6v2h-6V6z M4,6h6v2H4V6z M2,22v-6h2v6H2z M2,14V8h2v6H2z M2,30v-6h2v6H2z M34,22v-6h2v6H34z M34,14V8h2v6H34z M34,30  v-6h2v6H34z"></path>
+                                                            </svg>
+                                                       </span>
+                                                       <span class="text-sm font-medium text-gray-900 truncate dark:text-white group-hover:text-primary ">Reward Center</span>
+                                                  </a>
+                                             </li>
+                                             <li class="py-3 ">
+                                                  <a href="auth-login.html" title="Signout" class="flex items-center space-x-4 rtl:space-x-reverse group">
+                                                       <span class="flex-shrink-0">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 24 24" class="me-3">
+                                                                 <rect xmlns="http://www.w3.org/2000/svg" class="st0" width="24" height="24" style="fill:none;;" fill="none"></rect>
+                                                                 <path xmlns="http://www.w3.org/2000/svg" d="M20,4c0-1.104-0.896-2-2-2H6C4.896,2,4,2.896,4,4v16c0,1.104,0.896,2,2,2h12  c1.104,0,2-0.896,2-2V4z" style="fill:var(--primary-color);" data-st="fill:var(--chart-color4);"></path>
+                                                                 <path xmlns="http://www.w3.org/2000/svg" class="st0" d="M15,6.81v2.56c0.62,0.7,1,1.62,1,2.63c0,2.21-1.79,4-4,4s-4-1.79-4-4c0-1.01,0.38-1.93,1-2.63V6.81  C7.21,7.84,6,9.78,6,12c0,3.31,2.69,6,6,6c3.31,0,6-2.69,6-6C18,9.78,16.79,7.84,15,6.81z M13,6.09C12.68,6.03,12.34,6,12,6  s-0.68,0.03-1,0.09V12h2V6.09z"></path>
+                                                            </svg>
+                                                       </span>
+                                                       <span class="text-sm font-medium text-gray-900 truncate dark:text-white group-hover:text-primary ">Signout</span>
+                                                  </a>
+                                             </li>
+                                        </ul>
+                                   </div>
+                              </div>
+                              <!-- wallet -->
+                              <div class="p-2 text-gray-400 bg-white  dark:bg-gray-800 rounded-lg md:shadow-md  hover:text-gray-600 focus:outline-none focus:ring focus:ring-white focus:ring-offset-gray-100 focus:ring-offset-4">
+                                   <span class="sr-only">wallet</span>
+                                   <a href="wallet.html" title="wallet page">
+                                        <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" stroke="currentColor">
+                                             <g fill="currentColor">
+                                                  <path d="M32.509 7.5a.5.5 0 0 0 .5-.5V5.335a1.64 1.64 0 0 0-1.638-1.638h-2.687l-.613-1.809a.5.5 0 0 0-.619-.318L12.899 5.994a.501.501 0 0 0 .292.957L27.28 2.667l1.343 3.965a.499.499 0 1 0 .947-.321l-.547-1.615h2.349c.352 0 .638.286.638.638V7c-.001.276.223.5.499.5"></path>
+                                                  <path d="M36.5 15a.5.5 0 0 0 0 1c.351 0 .5.149.5.5v6c0 .351-.149.5-.5.5h-8c-.351 0-.5-.149-.5-.5v-5c0-.351.149-.5.5-.5h6a.5.5 0 0 0 .5-.5v-6c0-.911-.589-1.5-1.5-1.5H3c-1.233 0-2-.767-2-2s.767-2 2-2h5.076l-3.026.998a.5.5 0 1 0 .313.949L23.482.974a.5.5 0 1 0-.314-.95l-12.1 3.99C11.045 4.01 11.024 4 11 4H3C1.206 4 0 5.206 0 7v22c0 1.794 1.206 3 3 3h30.5c.911 0 1.5-.589 1.5-1.5v-5a.5.5 0 0 0-1 0v5c0 .351-.149.5-.5.5H3c-1.233 0-2-.767-2-2V9.312c.513.433 1.192.688 2 .688h30.5c.351 0 .5.149.5.5V16h-5.5c-.911 0-1.5.589-1.5 1.5v5c0 .911.589 1.5 1.5 1.5h8c.911 0 1.5-.589 1.5-1.5v-6c0-.911-.589-1.5-1.5-1.5"></path>
+                                                  <circle cx="32" cy="20" r="1"></circle>
+                                             </g>
+                                        </svg>
+                                   </a>
+                              </div>
+                              <!-- dark mode -->
+                              <div class="hidden sm:block p-2 text-gray-400 bg-white  dark:bg-gray-800 rounded-lg md:shadow-md  hover:text-gray-600 focus:outline-none focus:ring focus:ring-white focus:ring-offset-gray-100 focus:ring-offset-4 dark-mode-switch">
+                                   <span class="sr-only">dark mode</span>
+                                   <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6">
+                                        <g clip-path="url(#a)" fill="#000000">
+                                             <path d="M12 0a1 1 0 0 1 1 1v4a1 1 0 1 1-2 0V1a1 1 0 0 1 1-1ZM4.929 3.515a1 1 0 0 0-1.414 1.414l2.828 2.828a1 1 0 0 0 1.414-1.414L4.93 3.515ZM1 11a1 1 0 1 0 0 2h4a1 1 0 1 0 0-2H1ZM18 12a1 1 0 0 1 1-1h4a1 1 0 1 1 0 2h-4a1 1 0 0 1-1-1ZM17.657 16.243a1 1 0 0 0-1.414 1.414l2.828 2.828a1 1 0 1 0 1.414-1.414l-2.828-2.828ZM7.757 17.657a1 1 0 1 0-1.414-1.414L3.515 19.07a1 1 0 1 0 1.414 1.414l2.828-2.828ZM20.485 4.929a1 1 0 0 0-1.414-1.414l-2.828 2.828a1 1 0 1 0 1.414 1.414l2.828-2.828ZM13 19a1 1 0 1 0-2 0v4a1 1 0 1 0 2 0v-4ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z" class="fill-gray-800 dark:fill-gray-400"></path>
+                                        </g>
+                                   </svg>
+                              </div>
+                              <!-- Settings -->
+                              <button @click="isSettingsPanelOpen = true" class="p-2  hidden sm:block text-gray-400 bg-white dark:bg-gray-800 rounded-lg md:shadow-md  hover:text-gray-600 focus:outline-none focus:ring focus:ring-white focus:ring-offset-gray-100 focus:ring-offset-4">
+                                   <span class="sr-only">Settings</span>
+                                   <svg aria-hidden="true" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                   </svg>
+                              </button>
+                              <!-- Mobile sub header button -->
+                              <button @click="isSubHeaderOpen = !isSubHeaderOpen" class="p-2 text-gray-400 bg-white dark:bg-gray-800 rounded-lg  sm:hidden hover:text-gray-600 focus:outline-none focus:ring focus:ring-white dark:focus:ring-gray-700 focus:ring-offset-gray-100 dark:focus:ring-offset-gray-700 focus:ring-offset-2">
+                                   <span class="sr-only">More</span>
+                                   <svg aria-hidden="true" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                                   </svg>
+                              </button>
+                         </div>
+
+                         <!-- Mobile sub header -->
+                         <div x-transition:enter="transform transition-transform" x-transition:enter-start="translate-y-full opacity-0" x-transition:enter-end="translate-y-0 opacity-100" x-transition:leave="transform transition-transform" x-transition:leave-start="translate-y-0 opacity-100" x-transition:leave-end="translate-y-full opacity-0" x-show="isSubHeaderOpen" @click.away="isSubHeaderOpen = false" class="absolute flex items-center justify-between p-2 bg-white dark:bg-gray-800 rounded-md shadow-lg sm:hidden top-16 left-0 right-0">
+                              <!-- Seetings button -->
+                              <button @click="isSettingsPanelOpen = true; isSubHeaderOpen = false" class="p-2 text-gray-400 bg-white dark:bg-gray-800 rounded-lg   shadow-md hover:text-gray-600 focus:outline-none focus:ring focus:ring-white focus:ring-offset-gray-100 focus:ring-offset-4">
+                                   <span class="sr-only">Settings</span>
+                                   <svg aria-hidden="true" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                   </svg>
+                              </button>
+                              <!-- Messages button -->
+                              <button @click="isSidebarOpen = true; currentSidebarTab = 'messagesTab'; isSubHeaderOpen = false" class="p-2 text-gray-400 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:text-gray-600 focus:outline-none focus:ring focus:ring-white focus:ring-offset-gray-100 focus:ring-offset-4">
+                                   <span class="sr-only">Toggle message panel</span>
+                                   <svg aria-hidden="true" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                        <g id="SVGRepo_iconCarrier">
+                                             <path d="M19 3.32001H16C14.8954 3.32001 14 4.21544 14 5.32001V8.32001C14 9.42458 14.8954 10.32 16 10.32H19C20.1046 10.32 21 9.42458 21 8.32001V5.32001C21 4.21544 20.1046 3.32001 19 3.32001Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                             <path d="M8 3.32001H5C3.89543 3.32001 3 4.21544 3 5.32001V8.32001C3 9.42458 3.89543 10.32 5 10.32H8C9.10457 10.32 10 9.42458 10 8.32001V5.32001C10 4.21544 9.10457 3.32001 8 3.32001Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                             <path d="M19 14.32H16C14.8954 14.32 14 15.2154 14 16.32V19.32C14 20.4246 14.8954 21.32 16 21.32H19C20.1046 21.32 21 20.4246 21 19.32V16.32C21 15.2154 20.1046 14.32 19 14.32Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                             <path d="M8 14.32H5C3.89543 14.32 3 15.2154 3 16.32V19.32C3 20.4246 3.89543 21.32 5 21.32H8C9.10457 21.32 10 20.4246 10 19.32V16.32C10 15.2154 9.10457 14.32 8 14.32Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        </g>
+                                   </svg>
+                              </button>
+                              <!-- Notifications button -->
+                              <button @click="isSidebarOpen = true; currentSidebarTab = 'notificationsTab'; isSubHeaderOpen = false" class="p-2 text-gray-400 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:text-gray-600 focus:outline-none focus:ring focus:ring-white focus:ring-offset-gray-100 focus:ring-offset-4">
+                                   <span class="sr-only">Toggle notifications panel</span>
+                                   <svg aria-hidden="true" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                                   </svg>
+                              </button>
+                              <!-- dark mode -->
+                              <div class="p-2 text-gray-400 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:text-gray-600 focus:outline-none focus:ring focus:ring-white focus:ring-offset-gray-100 focus:ring-offset-4 dark-mode-switch">
+                                   <span class="sr-only">dark mode</span>
+                                   <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6">
+                                        <g clip-path="url(#a)" fill="#000000">
+                                             <path d="M12 0a1 1 0 0 1 1 1v4a1 1 0 1 1-2 0V1a1 1 0 0 1 1-1ZM4.929 3.515a1 1 0 0 0-1.414 1.414l2.828 2.828a1 1 0 0 0 1.414-1.414L4.93 3.515ZM1 11a1 1 0 1 0 0 2h4a1 1 0 1 0 0-2H1ZM18 12a1 1 0 0 1 1-1h4a1 1 0 1 1 0 2h-4a1 1 0 0 1-1-1ZM17.657 16.243a1 1 0 0 0-1.414 1.414l2.828 2.828a1 1 0 1 0 1.414-1.414l-2.828-2.828ZM7.757 17.657a1 1 0 1 0-1.414-1.414L3.515 19.07a1 1 0 1 0 1.414 1.414l2.828-2.828ZM20.485 4.929a1 1 0 0 0-1.414-1.414l-2.828 2.828a1 1 0 1 0 1.414 1.414l2.828-2.828ZM13 19a1 1 0 1 0-2 0v4a1 1 0 1 0 2 0v-4ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z" class="fill-gray-800 dark:fill-gray-400"></path>
+                                        </g>
+                                   </svg>
+                              </div>
+                              <!-- Toggle sidebar -->
+                              <button @click="(isSidebarOpen &amp;&amp; currentSidebarTab == 'linksTab') ? isSidebarOpen = false : isSidebarOpen = true; currentSidebarTab = 'linksTab'" class="p-2 transition-colors rounded-lg shadow-md hover:bg-primary hover:text-white dark:text-gray focus:outline-none focus:ring focus:ring-primary focus:ring-offset-white focus:ring-offset-2 text-gray-500 dark:text-gray-100 bg-white dark:bg-gray-800" :class="(isSidebarOpen &amp;&amp; currentSidebarTab == 'linksTab') ? 'text-white bg-primary' : 'text-gray-500 dark:text-gray-100 bg-white dark:bg-gray-800'" fdprocessedid="8i4dia">
+                                   <span class="sr-only">Toggle sidebar</span>
+                                   <svg aria-hidden="true" class="w-6 h-6 " xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path>
+                                   </svg>
+                              </button>
+                         </div>
+                    </header>
+                    <!-- Content -->
+                    <section class="mt-20 md:mt-24 mb-5  ps-2 md:ps-20 pe-2 md:pe-4 w-lvw ">
+                         <div class="grid grid-cols-12 gap-4">
+                              <!-- title header -->
+                              <div class="col-span-12 ">
+                                   <div class=" grid grid-cols-10 gap-4 p-4 rounded-lg shadow">
+                                        <div class="col-span-10 sm:col-span-5 flex  items-center">
+                                             <h6 class="h3 text-2xl font-bold">Salaryslip</h6>
+                                        </div>
+                                   </div>
+                              </div>
+                              <div class="col-span-12">
+                                   <div class="w-full  bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+                                        <div>
+                                             <div class="mb-6  border-b border-gray-300 dark:border-gray-700 text-lg font-semibold text-gray-800 dark:text-white p-4">
+                                                  SalarySlip
+                                                  <strong class="text-gray-600 dark:text-gray-300">01/Nov/2020</strong>
+                                             </div>
+
+                                             <div class="grid md:grid-cols-2 gap-6 mb-8 p-4">
+                                                  <div>
+                                                       <h6 class="mb-3 font-medium text-gray-800 dark:text-white">From:</h6>
+                                                       <div><strong class="text-gray-800 dark:text-white">cryptoon</strong></div>
+                                                       <div>111 Berkeley Rd</div>
+                                                       <div>STREET ON THE FOSSE, Poland</div>
+                                                       <div>Email: info@deoweb.com</div>
+                                                       <div>Phone: +44 888 666 3333</div>
+                                                  </div>
+                                                  <div>
+                                                       <h6 class="mb-3 font-medium text-gray-800 dark:text-white">To:</h6>
+                                                       <div><strong class="text-gray-800 dark:text-white">Dylan Hunter</strong></div>
+                                                       <div>Digital Marketing</div>
+                                                       <div>Employee ID: 00008</div>
+                                                       <div>Joining Date: 15 Feb 2017</div>
+                                                       <div>Phone: +66 243 456 789</div>
+                                                  </div>
+                                             </div>
+
+                                             <div class="grid md:grid-cols-2 gap-8 p-4">
+                                                  <div>
+                                                       <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-lg ">
+                                                            <table class="min-w-full table-auto text-sm text-gray-600 dark:text-gray-300">
+                                                                 <thead>
+                                                                      <tr>
+                                                                           <th class="text-start p-2">#</th>
+                                                                           <th class="p-2 text-start">Earnings</th>
+                                                                           <th class="text-end p-2">Amount</th>
+                                                                      </tr>
+                                                                 </thead>
+                                                                 <tbody>
+                                                                      <tr>
+                                                                           <td class="text-start p-2">1</td>
+                                                                           <td class="p-2 bg-gray-100 dark:bg-gray-700">Basic Salary</td>
+                                                                           <td class="text-end p-2  bg-gray-100 dark:bg-gray-700">$8000,00</td>
+                                                                      </tr>
+                                                                      <tr>
+                                                                           <td class="text-start p-2">2</td>
+                                                                           <td class="p-2">House Rent Allowance (H.R.A.)</td>
+                                                                           <td class="text-end p-2">$50,00</td>
+                                                                      </tr>
+                                                                      <tr>
+                                                                           <td class="text-start p-2">3</td>
+                                                                           <td class="p-2  bg-gray-100 dark:bg-gray-700">Conveyance</td>
+                                                                           <td class="text-end p-2  bg-gray-100 dark:bg-gray-700">$50,00</td>
+                                                                      </tr>
+                                                                      <tr>
+                                                                           <td class="text-start p-2">4</td>
+                                                                           <td class="p-2">Other Allowance</td>
+                                                                           <td class="text-end p-2">$50,00</td>
+                                                                      </tr>
+                                                                 </tbody>
+                                                            </table>
+                                                            <hr class="h-1 w-full border-t border-gray-100 dark:border-gray-700">
+                                                       </div>
+
+                                                       <div class="flex justify-end mt-4">
+                                                            <table class="table-auto text-sm text-gray-600 dark:text-gray-300">
+                                                                 <tbody>
+                                                                      <tr>
+                                                                           <td class="font-semibold">Subtotal</td>
+                                                                           <td class="text-end">$8150,00</td>
+                                                                      </tr>
+                                                                 </tbody>
+                                                            </table>
+                                                       </div>
+                                                  </div>
+
+                                                  <div>
+                                                       <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-lg ">
+                                                            <table class="min-w-full table-auto text-sm text-gray-600 dark:text-gray-300">
+                                                                 <thead>
+                                                                      <tr>
+                                                                           <th class="text-start p-2">#</th>
+                                                                           <th class="p-2 text-start">Deductions</th>
+                                                                           <th class="text-end p-2">Amount</th>
+                                                                      </tr>
+                                                                 </thead>
+                                                                 <tbody class="">
+                                                                      <tr>
+                                                                           <td class="text-start p-2">1</td>
+                                                                           <td class="p-2 bg-gray-100 dark:bg-gray-700">Tax Deducted at Source (T.D.S.)</td>
+                                                                           <td class="text-end p-2 bg-gray-100 dark:bg-gray-700">$15,00</td>
+                                                                      </tr>
+                                                                      <tr>
+                                                                           <td class="text-start p-2">2</td>
+                                                                           <td class="p-2">Provident Fund</td>
+                                                                           <td class="text-end p-2">$200,00</td>
+                                                                      </tr>
+                                                                      <tr>
+                                                                           <td class="text-start p-2">3</td>
+                                                                           <td class="p-2 bg-t bg-gray-100 dark:bg-gray-700">ESI</td>
+                                                                           <td class="text-end p-2 bg-gray-100 dark:bg-gray-700">$0,00</td>
+                                                                      </tr>
+                                                                      <tr>
+                                                                           <td class="text-start p-2">4</td>
+                                                                           <td class="p-2">Other Deductions</td>
+                                                                           <td class="text-end p-2">$0,00</td>
+                                                                      </tr>
+                                                                 </tbody>
+                                                            </table>
+                                                            <hr class="h-1 w-full border-t border-gray-100 dark:border-gray-700">
+                                                       </div>
+
+                                                       <div class="flex justify-end mt-4">
+                                                            <table class="table-auto text-sm text-gray-600 dark:text-gray-300">
+                                                                 <tbody>
+                                                                      <tr class="border-b  border-gray-100 dark:border-gray-700 py-4">
+                                                                           <td class="font-semibold">Subtotal</td>
+                                                                           <td class="text-end ">$215,00</td>
+                                                                      </tr>
+                                                                      <tr class="border-b  border-gray-100 dark:border-gray-700 py-4">
+                                                                           <td class="font-semibold">(ER) - (DE)</td>
+                                                                           <td class="text-end">$7935</td>
+                                                                      </tr>
+                                                                      <tr>
+                                                                           <td class="font-semibold">Total</td>
+                                                                           <td class="text-end text-lg font-bold">$7935</td>
+                                                                      </tr>
+                                                                 </tbody>
+                                                            </table>
+                                                       </div>
+                                                  </div>
+                                             </div>
+
+                                             <div class="mt-6 p-4">
+                                                  <h6 class="font-medium text-gray-800 dark:text-white">Terms &amp; Condition</h6>
+                                                  <p class="text-sm text-gray-600 dark:text-gray-400">Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over</p>
+                                             </div>
+                                             <hr class="h-1 w-full border-t border-gray-300 dark:border-gray-700 my-2">
+                                             <div class=" flex justify-end gap-4 p-4">
+                                                  <button type="button" class="px-6 py-2 text-sm font-medium text-gray-800 bg-transparent border border-gray-600 rounded-lg dark:text-white dark:border-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700">
+                                                       <i class="fa fa-print"></i>
+                                                       Print
+                                                  </button>
+                                                  <button type="button" class="px-6 py-2 text-sm font-medium text-white bg-primary-700 rounded-lg hover:opacity-75 ">
+                                                       <i class="fas fa-paper-plane text-gray-100 dark:text-gray-300"></i>
+                                                       Send Invoice
+                                                  </button>
+                                             </div>
+                                        </div>
+                                   </div>
+                              </div>
+                         </div>
+                    </section>
+               </main>
+               <!-- Settings Panel -->
+               <section>
+                    <div x-show="isSettingsPanelOpen" class="fixed inset-0 bg-black bg-opacity-50" @click="isSettingsPanelOpen = false" aria-hidden="true"></div>
+                    <!-- Panel -->
+                    <section  x-transition:enter="transform transition-transform duration-300" x-transition:enter-start="ltr:translate-x-full rtl:-translate-x-full:" x-transition:enter-end="ltr:translate-x-0 rtl:ltr:translate-x-0" x-transition:leave="transform transition-transform duration-300" x-transition:leave-start="ltr:translate-x-0 rtl:-translate-x-0" x-transition:leave-end="ltr:translate-x-full rtl:-translate-x-full" x-show="isSettingsPanelOpen" class="fixed inset-y-0 ltr:right-0 rtl:left-0 w-72 bg-white dark:bg-gray-800 border-l border-indigo-100 ltr:rounded-l-3xl rtl:rounded-r-3xl" style="z-index: 200; display: none;">
+                         <!-- theme select butto-->
+                         <div class=" grid grid-cols-4 gap-4 py-3 px-3" id="change-thame">
+                              <!-- heading -->
+                              <div class="flex items-center col-span-4 gap-4">
+                                   <h5 class=" text-lg font-extrabold text-gray-900 dark:text-white md:text-xl lg:text-xl flex m-0 p-0">
+                                        <span class="bg-clip-text text-transparent bg-gradient-to-b from-gray-700 to-gray-700 dark:from-white dark:to-white">Custome Settings</span>
+                                   </h5>
+                                   <button @click="isSettingsPanelOpen = false" type="button" class="ms-auto -mx-1.5 -my-1.5 bg-primary-50 text-primary-500 rounded-lg focus:ring-2 focus:ring-primary-400 p-1.5 hover:bg-primary-200  inline-flex items-center justify-center h-8 w-8 dark:bg-gray-800 dark:text-primary-400 dark:hover:bg-gray-600 dark:hover:text-white" data-dismiss-target="#alert-1" aria-label="Close" fdprocessedid="pbbry">
+                                        <span class="sr-only">Settings panel Close button</span>
+                                        <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"></path>
+                                        </svg>
+                                   </button>
+                              </div>
+                              <!-- color select button -->
+                              <div class="flex items-center ">
+                                   <input type="checkbox" value="theme-blue" class="theme-color-high-contrast  w-14 h-14 text-red-600 bg-gray-100 border-gray-300 rounded-2xl focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600 transition duration-300 ease-in-out" title="theme-blue">
+                              </div>
+                              <div class="flex items-center ">
+                                   <input type="checkbox" value="theme-tradewind" class="theme-color-theme-tradewind w-14 h-14 text-green-600 bg-gray-100 border-gray-300 rounded-2xl focus:ring-green-500 dark:focus:ring-green-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600 transition duration-300 ease-in-out" title="theme-tradewind">
+                              </div>
+                              <div class="flex items-center ">
+                                   <input type="checkbox" value="theme-rose" class=" theme-color-theme-monalisa w-14 h-14 text-purple-600 bg-gray-100 border-gray-300 rounded-2xl focus:ring-red-500 dark:focus:ring-red-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" title="theme-monalisa">
+                              </div>
+                              <div class="flex items-center ">
+                                   <input type="checkbox" value="theme-cyan" class=" theme-color-theme-cyan w-14 h-14 text-teal-600 bg-gray-100 border-gray-300 rounded-2xl focus:ring-teal-500 dark:focus:ring-teal-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" title="theme-cyan">
+                              </div>
+                              <div class="flex items-center ">
+                                   <input type="checkbox" value="theme-indigo" class="theme-color-theme-indigo w-14 h-14 text-indigo-400 bg-gray-100 border-gray-300 rounded-2xl focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" title="theme indigo">
+                              </div>
+                              <div class="flex items-center ">
+                                   <input type="checkbox" value="theme-purpal" class="theme-color-theme-blue w-14 h-14 text-orange-500 bg-gray-100 border-gray-300 rounded-2xl focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" title="purpal">
+                              </div>
+                              <div class="flex items-center ">
+                                   <input type="checkbox" value="theme-green" class="theme-color-theme-green w-14 h-14 text-orange-500 bg-gray-100 border-gray-300 rounded-2xl focus:ring-green-500 dark:focus:ring-green-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" title="theme green">
+                              </div>
+                              <div class="flex items-center ">
+                                   <input type="checkbox" value="theme-orange" class="theme-color-theme-orange w-14 h-14 text-orange-500 bg-gray-100 border-gray-300 rounded-2xl focus:ring-orange-500 dark:focus:ring-orange-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" title="theme orange">
+                              </div>
+                              <div class="flex items-center ">
+                                   <input type="checkbox" value="theme-blush" class="theme-color-theme-blush w-14 h-14 text-orange-500 bg-gray-100 border-gray-300 rounded-2xl focus:ring-orange-500 dark:focus:ring-orange-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" title="theme blush">
+                              </div>
+                              <div class="flex items-center ">
+                                   <input type="checkbox" value="theme-red" class="theme-color-theme-red w-14 h-14 text-orange-500 bg-gray-800 border-gray-300 rounded-2xl focus:ring-orange-500 dark:focus:ring-orange-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" title="theme red">
+                              </div>
+                         </div>
+
+                         <div class="grid grid-cols-1 gap-4 py-3 px-3">
+                              <!-- color picker button -->
+                              <div x-data="accordion(1)" class="relative transition-all duration-700 border rounded-xl hover:shadow-2xl accordion">
+                                   <div @click="handleClick()" class="w-full p-4 text-left cursor-pointer">
+                                        <div class="flex items-center justify-between">
+                                             <span class="tracking-wide text-gray-800 dark:text-white capitalize">Change color</span>
+                                             <span :class="handleRotate()" class="transition-transform duration-500 transform fill-current text-gray-800 dark:text-white ">
+                                                  <svg class="w-5 h-5 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                                       <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"></path>
+                                                  </svg>
+                                             </span>
+                                        </div>
+                                   </div>
+                                   <!-- color picker button -->
+                                   <div x-ref="tab" :style="handleToggle()" class="relative overflow-hidden transition-all duration-700 max-h-0 hello">
+                                        <!-- primary  Color -->
+                                        <div class="px-4 ">
+                                             <div class="flex  items-center justify-between">
+                                                  <label for="get-primary-color" class="mb-2   capitalize  dark:text-gray-300">primary Color</label>
+                                                  <input type="color" id="get-primary-color" value="#00bdaa" class="w-9 h-7  rounded   focus:border-orange-100  transition duration-200 ease-in-out  dark:border-gray-600  get-primary-color">
+                                             </div>
+                                        </div>
+                                        <!-- secondary  color -->
+                                        <div class="px-4 ">
+                                             <div class="flex  items-center justify-between">
+                                                  <label for="get-secondary-color" class="mb-2 capitalize   dark:text-gray-300">secondary color</label>
+                                                  <input type="color" id="get-secondary-color" class="w-9 h-7 rounded focus:border-orange-100 transition duration-200 ease-in-out dark:border-gray-600 get-secondary-color">
+                                             </div>
+                                        </div>
+                                        <!-- chart-color1 -->
+                                        <div class="px-4 ">
+                                             <div class="flex  items-center justify-between">
+                                                  <label for="get-background-color" class="mb-2 capitalize   dark:text-gray-300">chart-color1</label>
+                                                  <input type="color" id="get-background-color" value="#6aab9c" class="w-9 h-7  rounded 
+                    focus:border-orange-100  transition duration-200 ease-in-out chart-color1
+                     dark:border-gray-600  ">
+                                             </div>
+                                        </div>
+                                        <!-- chart-color2 -->
+                                        <div class="px-4 ">
+                                             <div class="flex  items-center justify-between">
+                                                  <label for="get-text-color" class="mb-2 capitalize   dark:text-gray-300">chart-color2</label>
+                                                  <input type="color" id="get-text-color" value="#f7b36b" class="w-9 h-7 rounded focus:border-orange-100 transition duration-200 ease-in-out dark:border-gray-600 chart-color2">
+                                             </div>
+                                        </div>
+                                        <!-- chart-color3 -->
+                                        <div class="px-4 ">
+                                             <div class="flex  items-center justify-between">
+                                                  <label for="get-border-color" class="mb-2 capitalize   dark:text-gray-300">chart-color3</label>
+                                                  <input type="color" id="get-border-color" value="#97B0AA" class="w-9 h-7 rounded focus:border-orange-100 transition duration-200 ease-in-out dark:border-gray-600 chart-color3">
+                                             </div>
+                                        </div>
+                                        <!-- chart-color4 -->
+                                        <div class="px-4 ">
+                                             <div class="flex  items-center justify-between">
+                                                  <label for="get-button-color" class="mb-2 capitalize   dark:text-gray-300">chart-color4</label>
+                                                  <input type="color" id="get-button-color" value="#4D6E94" class="w-9 h-7  rounded 
+                    focus:border-orange-100  transition duration-200 ease-in-out chart-color4
+                     dark:border-gray-600  ">
+                                             </div>
+                                        </div>
+                                        <!-- chart-color5 -->
+                                        <div class="px-4 ">
+                                             <div class="flex  items-center justify-between ">
+                                                  <label for="get-button-color-one" class="mb-2 capitalize   dark:text-gray-300">chart-color5</label>
+                                                  <input type="color" id="get-button-color-one" value="#81A1CA" class="w-9 h-7  rounded    focus:border-orange-100  transition duration-200 ease-in-out chart-color5    dark:border-gray-600  ">
+                                             </div>
+                                        </div>
+                                   </div>
+                              </div>
+                              <!-- heading font -->
+                              <div x-data="accordion(2)" class="relative transition-all duration-700 border rounded-xl hover:shadow-2xl accordion">
+                                   <div @click="handleClick()" class="w-full p-4 text-left cursor-pointer">
+                                        <div class="flex items-center justify-between">
+                                             <span class="tracking-wide capitalize text-gray-800 dark:text-white">change Heading font</span>
+                                             <span :class="handleRotate()" class="transition-transform duration-500 transform fill-current text-gray-800 dark:text-white">
+                                                  <svg class="w-5 h-5 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                                       <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"></path>
+                                                  </svg>
+                                             </span>
+                                        </div>
+                                   </div>
+                                   <div x-ref="tab" :style="handleToggle()" class="relative overflow-hidden transition-all duration-700 max-h-0">
+                                        <div class="px-4 mt-2">
+                                             <label class="inline-flex items-center cursor-pointer">
+                                                  <input type="radio" name="font" value="montserrat" class="sr-only peer" id="montserrat" required="" checked="">
+                                                  <span class="relative w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600 block"></span>
+                                                  <span class="ms-3 text-sm font-medium text-gray-900 dark:text-gray-300 capitalize">Montserrat</span>
+                                             </label>
+                                        </div>
+
+                                        <div class="px-4 mt-2">
+                                             <label class="inline-flex items-center cursor-pointer">
+                                                  <input type="radio" name="font" value="Playfair Display" class="sr-only peer" id="Playfair-Display" required="">
+                                                  <span class="relative w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600 block"></span>
+                                                  <span class="ms-3 text-sm font-medium text-gray-900 dark:text-gray-300 capitalize">Playfair</span>
+                                             </label>
+                                        </div>
+
+                                        <div class="px-4 mt-2">
+                                             <label class="inline-flex items-center cursor-pointer">
+                                                  <input type="radio" name="font" value="Lora" class="sr-only peer" id="Lora" required="">
+                                                  <span class="relative w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600 block"></span>
+                                                  <span class="ms-3 text-sm font-medium text-gray-900 dark:text-gray-300 capitalize">Lora</span>
+                                             </label>
+                                        </div>
+                                   </div>
+                              </div>
+                              <!-- pera font -->
+                              <div x-data="accordion(3)" class="relative transition-all duration-700 border rounded-xl hover:shadow-2xl accordion">
+                                   <div @click="handleClick()" class="w-full p-4 text-left cursor-pointer">
+                                        <div class="flex items-center justify-between">
+                                             <span class="tracking-wide text-gray-800 dark:text-gray-50 capitalize">change paragraph font</span>
+                                             <span :class="handleRotate()" class="transition-transform duration-500 transform fill-current ">
+                                                  <svg class="w-5 h-5 fill-gray-800 dark:fill-gray-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                                       <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"></path>
+                                                  </svg>
+                                             </span>
+                                        </div>
+                                   </div>
+                                   <div x-ref="tab" :style="handleToggle()" class="relative overflow-hidden transition-all duration-700 max-h-0">
+                                        <div class="px-4 mt-2">
+                                             <label class="inline-flex items-center cursor-pointer">
+                                                  <input type="radio" name="font-one" value="Noto Sans Georgian" class="sr-only peer" id="Georgian" checked="">
+                                                  <span class="relative w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600 block"></span>
+                                                  <span class="ms-3 text-sm -one-medium text-gray-900 dark:text-gray-300 capitalize">Noto Sans Georgian</span>
+                                             </label>
+                                        </div>
+                                        <div class="px-4 mt-2">
+                                             <label class="inline-flex items-center cursor-pointer">
+                                                  <input type="radio" name="font-one" value="Roboto" class="sr-only peer" id="Roboto">
+                                                  <span class="relative w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600 block"></span>
+                                                  <span class="ms-3 text-sm font-medium text-gray-900 dark:text-gray-300 capitalize">Roboto</span>
+                                             </label>
+                                        </div>
+                                        <div class="px-4 mt-2">
+                                             <label class="inline-flex items-center cursor-pointer">
+                                                  <input type="radio" name="font-one" value="Open Sans" class="sr-only peer" id="Open-Sans">
+                                                  <span class="relative w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600 block"></span>
+                                                  <span class="ms-3 text-sm font-medium text-gray-900 dark:text-gray-300 capitalize">Open Sans</span>
+                                             </label>
+                                        </div>
+                                   </div>
+                              </div>
+                              <!-- more setting -->
+                              <div x-data="accordion(4)" class="relative transition-all duration-700 border rounded-xl hover:shadow-2xl accordion">
+                                   <div @click="handleClick()" class="w-full p-4 text-left cursor-pointer">
+                                        <div class="flex items-center justify-between">
+                                             <span class="tracking-wide capitalize text-gray-800 dark:text-white">more Changes</span>
+                                             <span :class="handleRotate()" class="transition-transform duration-500 transform fill-current text-gray-800 dark:text-white ">
+                                                  <svg class="w-5 h-5 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                                       <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"></path>
+                                                  </svg>
+                                             </span>
+                                        </div>
+                                   </div>
+                                   <div x-ref="tab" :style="handleToggle()" class="relative overflow-hidden transition-all duration-700 max-h-0">
+                                        <div class="px-4 mt-2">
+                                             <label class="inline-flex items-center cursor-pointer">
+                                                  <input type="checkbox" value="rtl" class="sr-only peer" id="toggle-rtl-ltr">
+                                                  <span class="relative w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600 block"></span>
+                                                  <span class="ms-3 text-sm font-medium text-gray-900 dark:text-gray-300 uppercase">rtl</span>
+                                             </label>
+                                        </div>
+                                   </div>
+                              </div>
+                         </div>
+                    </section>
+               </section>
+          </div>
+          <script src="assets/bundles/libscripts.bundle.js"></script>
+          <script src="assets/bundles/alpine.js" defer=""></script>
+          <script src="assets/js/theme-change.js"></script>
+          <script src="assets/js/active-class.js"></script>
+          <script>
+               // asidbar alpine js
+               const setup = () => {
+                    return {
+                         isSidebarOpen: false,
+                         currentSidebarTab: 'null',
+                         isSettingsPanelOpen: false,
+                         isSubHeaderOpen: false,
+                         watchScreen() {
+                              if (window.innerWidth <= 1024) {
+                                   this.isSidebarOpen = false
+                              }
+                         },
+                    }
+               }
+               // setting panle acordian alpine js
+               document.addEventListener("alpine:init", () => {
+                    Alpine.store("accordion", {
+                         tab: 0
+                    });
+
+                    Alpine.data("accordion", (idx) => ({
+                         init() {
+                              this.idx = idx;
+                         },
+                         idx: -1,
+                         handleClick() {
+                              this.$store.accordion.tab =
+                                   this.$store.accordion.tab === this.idx ? 0 : this.idx;
+                         },
+                         handleRotate() {
+                              return this.$store.accordion.tab === this.idx ? "-rotate-180" : "";
+                         },
+                         handleToggle() {
+                              return this.$store.accordion.tab === this.idx
+                                   ? `max-height: ${this.$refs.tab.scrollHeight}px`
+                                   : "";
+                         }
+                    }));
+               });
+          </script>
+     
+
+</body></html>

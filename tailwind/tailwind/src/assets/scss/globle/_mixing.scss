@@ -1,0 +1,32 @@
+@mixin opacity-mixing($base-color, $opacity) {
+    background-color: rgba(
+        red($base-color),
+        green($base-color),
+        blue($base-color),
+        $opacity
+    );
+}
+@mixin opacity-mixing($base-color, $opacity) {
+   
+}
+
+@mixin custom-tailwind-styles(){
+    &:focus {
+      ring-color: green; // Adjust according to your setup
+    }
+  
+    &:hover {
+      color: white;
+      background-color: darken(var(--primary-color), 10%);
+    }
+  }
+
+  @mixin theme-color($text-color, $bg-color, $hover-color: $bg-color) {
+    color: var(#{$text-color}) !important;
+    background-color: var(#{$bg-color}) !important;
+    outline-color: var(#{$bg-color}) !important;
+  
+    &:hover {
+      outline-color: var(#{$hover-color}) !important;
+    }
+  }

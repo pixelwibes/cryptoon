@@ -1,0 +1,389 @@
+:root {
+   --heading-font: "Montserrat", sans-serif;
+   --peragraf-font:"Noto Sans Georgian", sans-serif;
+
+   --primary-color: #6aab9c; /* Original color */
+   --primary-color-50: rgba(106, 171, 156, 0.1);
+   --primary-color-100: rgba(106, 171, 156, 0.2);
+   --primary-color-200: rgba(106, 171, 156, 0.3);
+   --primary-color-300: rgba(106, 171, 156, 0.4);
+   --primary-color-400: rgba(106, 171, 156, 0.5);
+   --primary-color-500: rgba(106, 171, 156, 0.6);
+   --primary-color-600: rgba(106, 171, 156, 0.7);
+   --primary-color-700: rgba(106, 171, 156, 0.8);
+   --primary-color-800: rgba(106, 171, 156, 0.9);
+   --primary-color-900: rgba(106, 171, 156, 1); 
+
+   --secondary-color: #f7b36b; /* Original color */
+   --secondary-color-50: rgba(247, 179, 107, 0.05);
+   --secondary-color-100: rgba(247, 179, 107, 0.1);
+   --secondary-color-200: rgba(247, 179, 107, 0.2);
+   --secondary-color-300: rgba(247, 179, 107, 0.3);
+   --secondary-color-400: rgba(247, 179, 107, 0.4);
+   --secondary-color-500: rgba(247, 179, 107, 0.5);
+   --secondary-color-600: rgba(247, 179, 107, 0.6);
+   --secondary-color-700: rgba(247, 179, 107, 0.7);
+   --secondary-color-800: rgba(247, 179, 107, 0.8);
+   --secondary-color-900: rgba(247, 179, 107, 0.9);// Example secondary color
+
+   --chart-color1:	 	#6aab9c;
+   --chart-color2: 	#f7b36b;
+   --chart-color3: 	#97B0AA;
+   --chart-color4: 	#4D6E94;
+   --chart-color5: 	#81A1CA;
+
+   --chart-text-color: black;
+   --chart-theme:"light";
+   --body-color:white;
+   --border:#e5e7eb;
+   .dark{
+    --chart-text-color: white;
+    --chart-theme:"dark";
+    --body-color:#1f2937;
+    --border:#374151;
+   }
+}
+[data-theme="theme-blue"] {
+	--primary-color: #007bff; /* Original color */
+    --primary-color-50: rgba(0, 123, 255, 0.05);
+    --primary-color-100: rgba(0, 123, 255, 0.1);
+    --primary-color-200: rgba(0, 123, 255, 0.2);
+    --primary-color-300: rgba(0, 123, 255, 0.3);
+    --primary-color-400: rgba(0, 123, 255, 0.4);
+    --primary-color-500: rgba(0, 123, 255, 0.5);
+    --primary-color-600: rgba(0, 123, 255, 0.6);
+    --primary-color-700: rgba(0, 123, 255, 0.7);
+    --primary-color-800: rgba(0, 123, 255, 0.8);
+    --primary-color-900: rgba(0, 123, 255, 0.9);// Example primary color
+      // Example secondary color
+	  --secondary-color: #6c757d; /* Original color */
+	  --secondary-color-50: rgba(108, 117, 125, 0.05);
+	  --secondary-color-100: rgba(108, 117, 125, 0.1);
+	  --secondary-color-200: rgba(108, 117, 125, 0.2);
+	  --secondary-color-300: rgba(108, 117, 125, 0.3);
+	  --secondary-color-400: rgba(108, 117, 125, 0.4);
+	  --secondary-color-500: rgba(108, 117, 125, 0.5);
+	  --secondary-color-600: rgba(108, 117, 125, 0.6);
+	  --secondary-color-700: rgba(108, 117, 125, 0.7);
+	  --secondary-color-800: rgba(108, 117, 125, 0.8);
+	  --secondary-color-900: rgba(108, 117, 125, 0.9);
+
+	--chart-color1:	 	#6aab9c;
+	--chart-color2: 	#f7b36b;
+	--chart-color3: 	#97B0AA;
+	--chart-color4: 	#4D6E94;
+	--chart-color5: 	#81A1CA;
+}
+
+[data-theme="theme-tradewind"]{
+    --primary-color: #6aab9c; /* Original primary color */
+    --primary-color-50: rgba(106, 171, 156, 0.05);
+    --primary-color-100: rgba(106, 171, 156, 0.1);
+    --primary-color-200: rgba(106, 171, 156, 0.2);
+    --primary-color-300: rgba(106, 171, 156, 0.3);
+    --primary-color-400: rgba(106, 171, 156, 0.4);
+    --primary-color-500: rgba(106, 171, 156, 0.5);
+    --primary-color-600: rgba(106, 171, 156, 0.6);
+    --primary-color-700: rgba(106, 171, 156, 0.7);
+    --primary-color-800: rgba(106, 171, 156, 0.8);
+    --primary-color-900: rgba(106, 171, 156, 0.9);
+
+    --secondary-color: #f7b36b; /* Original secondary color */
+    --secondary-color-50: rgba(247, 179, 107, 0.05);
+    --secondary-color-100: rgba(247, 179, 107, 0.1);
+    --secondary-color-200: rgba(247, 179, 107, 0.2);
+    --secondary-color-300: rgba(247, 179, 107, 0.3);
+    --secondary-color-400: rgba(247, 179, 107, 0.4);
+    --secondary-color-500: rgba(247, 179, 107, 0.5);
+    --secondary-color-600: rgba(247, 179, 107, 0.6);
+    --secondary-color-700: rgba(247, 179, 107, 0.7);
+    --secondary-color-800: rgba(247, 179, 107, 0.8);
+    --secondary-color-900: rgba(247, 179, 107, 0.9);
+
+	--chart-color1:	 	#6aab9c;
+	--chart-color2: 	#f7b36b;
+	--chart-color3: 	#97B0AA;
+	--chart-color4: 	#4D6E94;
+	--chart-color5: 	#81A1CA;
+    --chart-color6: 	#ED5782;
+}
+// theme rose
+[data-theme="theme-rose"]{
+	--primary-color: #FF7B89; /* Original primary color */
+    --primary-color-50: rgba(255, 123, 137, 0.05);
+    --primary-color-100: rgba(255, 123, 137, 0.1);
+    --primary-color-200: rgba(255, 123, 137, 0.2);
+    --primary-color-300: rgba(255, 123, 137, 0.3);
+    --primary-color-400: rgba(255, 123, 137, 0.4);
+    --primary-color-500: rgba(255, 123, 137, 0.5);
+    --primary-color-600: rgba(255, 123, 137, 0.6);
+    --primary-color-700: rgba(255, 123, 137, 0.7);
+    --primary-color-800: rgba(255, 123, 137, 0.8);
+    --primary-color-900: rgba(255, 123, 137, 0.9);
+
+    --secondary-color: #f7cf79; /* Original secondary color */
+    --secondary-color-50: rgba(247, 207, 121, 0.05);
+    --secondary-color-100: rgba(247, 207, 121, 0.1);
+    --secondary-color-200: rgba(247, 207, 121, 0.2);
+    --secondary-color-300: rgba(247, 207, 121, 0.3);
+    --secondary-color-400: rgba(247, 207, 121, 0.4);
+    --secondary-color-500: rgba(247, 207, 121, 0.5);
+    --secondary-color-600: rgba(247, 207, 121, 0.6);
+    --secondary-color-700: rgba(247, 207, 121, 0.7);
+    --secondary-color-800: rgba(247, 207, 121, 0.8);
+    --secondary-color-900: rgba(247, 207, 121, 0.9);  // Example secondary color
+
+    --chart-color1:	 	#ED5782;
+	--chart-color2: 	#e5df88;
+	--chart-color3: 	#726a95;
+	--chart-color4: 	#a6a6a4;
+	--chart-color5: 	#c9b8b8;
+
+    --primary-gradient: linear-gradient(45deg, #b15f85, #e27089);
+    --primary-rgb: 255, 123, 137;
+}
+
+[data-theme="theme-cyan"] {
+    --primary-color: #00bdaa; /* Original primary color */
+    --primary-color-50: rgba(0, 189, 170, 0.05);
+    --primary-color-100: rgba(0, 189, 170, 0.1);
+    --primary-color-200: rgba(0, 189, 170, 0.2);
+    --primary-color-300: rgba(0, 189, 170, 0.3);
+    --primary-color-400: rgba(0, 189, 170, 0.4);
+    --primary-color-500: rgba(0, 189, 170, 0.5);
+    --primary-color-600: rgba(0, 189, 170, 0.6);
+    --primary-color-700: rgba(0, 189, 170, 0.7);
+    --primary-color-800: rgba(0, 189, 170, 0.8);
+    --primary-color-900: rgba(0, 189, 170, 0.9);
+
+    --secondary-color: #f1ff17; /* Original secondary color */
+    --secondary-color-50: rgba(241, 255, 23, 0.05);
+    --secondary-color-100: rgba(241, 255, 23, 0.1);
+    --secondary-color-200: rgba(241, 255, 23, 0.2);
+    --secondary-color-300: rgba(241, 255, 23, 0.3);
+    --secondary-color-400: rgba(241, 255, 23, 0.4);
+    --secondary-color-500: rgba(241, 255, 23, 0.5);
+    --secondary-color-600: rgba(241, 255, 23, 0.6);
+    --secondary-color-700: rgba(241, 255, 23, 0.7);
+    --secondary-color-800: rgba(241, 255, 23, 0.8);
+    --secondary-color-900: rgba(241, 255, 23, 0.9);   // Example secondary color
+
+	--chart-color1:	 	#00bdaa;
+	--chart-color2: 	#c1c0b9;
+	--chart-color3: 	#537791;
+	--chart-color4: 	#9cbf3b;
+	--chart-color5: 	#cdb60c;
+
+}
+// theme-indigo
+[data-theme="theme-indigo"] {
+	--primary-color: #484c7f; /* Original primary color */
+    --primary-color-50: rgba(72, 76, 127, 0.05);
+    --primary-color-100: rgba(72, 76, 127, 0.1);
+    --primary-color-200: rgba(72, 76, 127, 0.2);
+    --primary-color-300: rgba(72, 76, 127, 0.3);
+    --primary-color-400: rgba(72, 76, 127, 0.4);
+    --primary-color-500: rgba(72, 76, 127, 0.5);
+    --primary-color-600: rgba(72, 76, 127, 0.6);
+    --primary-color-700: rgba(72, 76, 127, 0.7);
+    --primary-color-800: rgba(72, 76, 127, 0.8);
+    --primary-color-900: rgba(72, 76, 127, 0.9);
+
+    --secondary-color: #d8d419; /* Original secondary color */
+    --secondary-color-50: rgba(216, 212, 25, 0.05);
+    --secondary-color-100: rgba(216, 212, 25, 0.1);
+    --secondary-color-200: rgba(216, 212, 25, 0.2);
+    --secondary-color-300: rgba(216, 212, 25, 0.3);
+    --secondary-color-400: rgba(216, 212, 25, 0.4);
+    --secondary-color-500: rgba(216, 212, 25, 0.5);
+    --secondary-color-600: rgba(216, 212, 25, 0.6);
+    --secondary-color-700: rgba(216, 212, 25, 0.7);
+    --secondary-color-800: rgba(216, 212, 25, 0.8);
+    --secondary-color-900: rgba(216, 212, 25, 0.9);  // Example secondary color
+
+	--chart-color1:	 	#484c7f;
+	--chart-color2: 	#d8d419;
+	--chart-color3: 	#7394b9;
+	--chart-color4: 	#79b6bd;
+	--chart-color5: 	#a0c1b8;
+
+	--primary-gradient: linear-gradient(45deg, #5a2ee2, #484c7f);
+	--primary-rgb: 72, 76, 127;
+}
+[data-theme="theme-purpal"] {
+    --primary-color: #7258db; /* Original primary color */
+    --primary-color-50: rgba(252, 65, 28, 0.05);
+    --primary-color-100: rgba(114, 88, 219, 0.1);
+    --primary-color-200: rgba(114, 88, 219, 0.2);
+    --primary-color-300: rgba(114, 88, 219, 0.3);  
+    --primary-color-400: rgba(114, 88, 219, 0.4);
+    --primary-color-500: rgba(114, 88, 219, 0.5);
+    --primary-color-600: rgba(114, 88, 219, 0.6); 
+    --primary-color-700: rgba(114, 88, 219, 0.7);
+    --primary-color-800: rgba(114, 88, 219, 0.8);
+    --primary-color-900: rgba(114, 88, 219, 0.9);
+
+    --secondary-color: #ffd55d; /* Original secondary color */
+    --secondary-color-50: rgba(255, 213, 93, 0.05);
+    --secondary-color-100: rgba(255, 213, 93, 0.1);
+    --secondary-color-200: rgba(255, 213, 93, 0.2);
+    --secondary-color-300: rgba(255, 213, 93, 0.3);
+    --secondary-color-400: rgba(255, 213, 93, 0.4);
+    --secondary-color-500: rgba(255, 213, 93, 0.5);
+    --secondary-color-600: rgba(255, 213, 93, 0.6);
+    --secondary-color-700: rgba(255, 213, 93, 0.7);
+    --secondary-color-800: rgba(255, 213, 93, 0.8);
+    --secondary-color-900: rgba(255, 213, 93, 0.9);// Example secondary color
+
+	--chart-color1:	 	#ED5782;
+	--chart-color2: 	#e5df88;
+	--chart-color3: 	#7258db;
+	--chart-color4: 	#a6a6a4;
+	--chart-color5: 	#c9b8b8;
+
+	--primary-gradient: linear-gradient(45deg, #45afaf, #0d6efd);	
+	--primary-rgb: 13, 110, 253;
+}
+[data-theme="theme-green"] {
+	--primary-color: #7EB93F; /* Original primary color */
+    --primary-color-50: rgba(126, 185, 63, 0.05);
+    --primary-color-100: rgba(126, 185, 63, 0.1);
+    --primary-color-200: rgba(126, 185, 63, 0.2);
+    --primary-color-300: rgba(126, 185, 63, 0.3);
+    --primary-color-400: rgba(126, 185, 63, 0.4);
+    --primary-color-500: rgba(126, 185, 63, 0.5);
+    --primary-color-600: rgba(126, 185, 63, 0.6);
+    --primary-color-700: rgba(126, 185, 63, 0.7);
+    --primary-color-800: rgba(126, 185, 63, 0.8);
+    --primary-color-900: rgba(126, 185, 63, 0.9);
+
+    --secondary-color: #fffb83; /* Original secondary color */
+    --secondary-color-50: rgba(255, 251, 131, 0.05);
+    --secondary-color-100: rgba(255, 251, 131, 0.1);
+    --secondary-color-200: rgba(255, 251, 131, 0.2);
+    --secondary-color-300: rgba(255, 251, 131, 0.3);
+    --secondary-color-400: rgba(255, 251, 131, 0.4);
+    --secondary-color-500: rgba(255, 251, 131, 0.5);
+    --secondary-color-600: rgba(255, 251, 131, 0.6);
+    --secondary-color-700: rgba(255, 251, 131, 0.7);
+    --secondary-color-800: rgba(255, 251, 131, 0.8);
+    --secondary-color-900: rgba(255, 251, 131, 0.9);    // Example secondary color
+
+	--chart-color1:	 	#7EB93F;
+	--chart-color2: 	#b9bc6d;
+	--chart-color3: 	#427a5b;
+	--chart-color4: 	#4e7376;
+	--chart-color5: 	#a6a6a4;
+
+	--primary-gradient: linear-gradient(45deg, #92D758, #2f984d);
+	--primary-rgb: 126, 185, 63;
+}
+[data-theme="theme-orange"] {
+    --primary-color: #feb019; /* Original primary color */
+    --primary-color-50: rgba(254, 176, 25, 0.05);
+    --primary-color-100: rgba(254, 176, 25, 0.1);
+    --primary-color-200: rgba(254, 176, 25, 0.2);
+    --primary-color-300: rgba(254, 176, 25, 0.3);
+    --primary-color-400: rgba(254, 176, 25, 0.4);
+    --primary-color-500: rgba(254, 176, 25, 0.5);
+    --primary-color-600: rgba(254, 176, 25, 0.6);
+    --primary-color-700: rgba(254, 176, 25, 0.7);
+    --primary-color-800: rgba(254, 176, 25, 0.8);
+    --primary-color-900: rgba(254, 176, 25, 0.9);
+
+    --secondary-color: #E39601; /* Original secondary color */
+    --secondary-color-50: rgba(227, 150, 1, 0.05);
+    --secondary-color-100: rgba(227, 150, 1, 0.1);
+    --secondary-color-200: rgba(227, 150, 1, 0.2);
+    --secondary-color-300: rgba(227, 150, 1, 0.3);
+    --secondary-color-400: rgba(227, 150, 1, 0.4);
+    --secondary-color-500: rgba(227, 150, 1, 0.5);
+    --secondary-color-600: rgba(227, 150, 1, 0.6);
+    --secondary-color-700: rgba(227, 150, 1, 0.7);
+    --secondary-color-800: rgba(227, 150, 1, 0.8);
+    --secondary-color-900: rgba(227, 150, 1, 0.9);// Example secondary color
+
+	--chart-color1:	 	#ef7e56;
+	--chart-color2: 	#44558f;
+	--chart-color3: 	#ded5c4;
+	--chart-color4: 	#f59292;
+	--chart-color5: 	#90a4ae;
+
+	--primary-gradient: linear-gradient(45deg, var(--primary-color), var(--chart-color4));
+	--primary-rgb: 254, 176, 25;
+}
+[data-theme="theme-blush"] {
+    --primary-color: #ED5782; /* Original primary color */
+    --primary-color-50: rgba(237, 87, 130, 0.05);
+    --primary-color-100: rgba(237, 87, 130, 0.1);
+    --primary-color-200: rgba(237, 87, 130, 0.2);
+    --primary-color-300: rgba(237, 87, 130, 0.3);
+    --primary-color-400: rgba(237, 87, 130, 0.4);
+    --primary-color-500: rgba(237, 87, 130, 0.5);
+    --primary-color-600: rgba(237, 87, 130, 0.6);
+    --primary-color-700: rgba(237, 87, 130, 0.7);
+    --primary-color-800: rgba(237, 87, 130, 0.8);
+    --primary-color-900: rgba(237, 87, 130, 0.9);
+
+    --secondary-color: #ffdd95; /* Original secondary color */
+    --secondary-color-50: rgba(255, 221, 149, 0.05);
+    --secondary-color-100: rgba(255, 221, 149, 0.1);
+    --secondary-color-200: rgba(255, 221, 149, 0.2);
+    --secondary-color-300: rgba(255, 221, 149, 0.3);
+    --secondary-color-400: rgba(255, 221, 149, 0.4);
+    --secondary-color-500: rgba(255, 221, 149, 0.5);
+    --secondary-color-600: rgba(255, 221, 149, 0.6);
+    --secondary-color-700: rgba(255, 221, 149, 0.7);
+    --secondary-color-800: rgba(255, 221, 149, 0.8);
+    --secondary-color-900: rgba(255, 221, 149, 0.9);    // Example secondary color
+
+	--chart-color1:	 	#ED5782;
+	--chart-color2: 	#e5df88;
+	--chart-color3: 	#726a95;
+	--chart-color4: 	#a6a6a4;
+	--chart-color5: 	#c9b8b8;
+}
+[data-theme="theme-red"] {
+    --primary-color: #ff4560; /* Original primary color */
+    --primary-color-50: rgba(255, 69, 96, 0.05);
+    --primary-color-100: rgba(255, 69, 96, 0.1);
+    --primary-color-200: rgba(255, 69, 96, 0.2);
+    --primary-color-300: rgba(255, 69, 96, 0.3);
+    --primary-color-400: rgba(255, 69, 96, 0.4);
+    --primary-color-500: rgba(255, 69, 96, 0.5);
+    --primary-color-600: rgba(255, 69, 96, 0.6);
+    --primary-color-700: rgba(255, 69, 96, 0.7);
+    --primary-color-800: rgba(255, 69, 96, 0.8);
+    --primary-color-900: rgba(255, 69, 96, 0.9);
+
+    --secondary-color: #f7c56b; /* Original secondary color */
+    --secondary-color-50: rgba(247, 197, 107, 0.05);
+    --secondary-color-100: rgba(247, 197, 107, 0.1);
+    --secondary-color-200: rgba(247, 197, 107, 0.2);
+    --secondary-color-300: rgba(247, 197, 107, 0.3);
+    --secondary-color-400: rgba(247, 197, 107, 0.4);
+    --secondary-color-500: rgba(247, 197, 107, 0.5);
+    --secondary-color-600: rgba(247, 197, 107, 0.6);
+    --secondary-color-700: rgba(247, 197, 107, 0.7);
+    --secondary-color-800: rgba(247, 197, 107, 0.8);
+    --secondary-color-900: rgba(247, 197, 107, 0.9);
+// Example secondary color
+
+	--chart-color1:	 	#ff5959;
+	--chart-color2: 	#ffad5a;
+	--chart-color3: 	#4f9da6; 
+	--chart-color4: 	#c06c84;
+	--chart-color5: 	#f67280;
+}
+
+
+.border-indigo-100{
+    border-color: var(--border) !important;
+    /* border-color: #374151; */
+}
+
+
+
+
+
+

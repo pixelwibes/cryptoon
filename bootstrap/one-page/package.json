@@ -1,0 +1,33 @@
+{
+    "name": "cryptoon",
+    "version": "1.4.2",
+    "description": "Bootstrap admin template",
+    "main": "index.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "author": "Pixelwibes",
+    "license": "ISC",
+    "dependencies": {
+        "@popperjs/core": "^2.8.2",
+        "apexcharts": "^4.7.0",
+        "bootstrap": "^5.3.7",
+        "bootstrap-datepicker": "^1.10.0",
+        "bootstrap-icons": "^1.0.0",
+        "font-awesome": "^4.7.0",
+        "fullcalendar": "^6.1.17",
+        "grunt-contrib-sass": "^2.0.0",
+        "grunt-contrib-uglify": "^5.2.2",
+        "grunt-sass": "^3.1.0",
+        "jquery": "^3.7.1",
+        "jquery-sparkline": "^2.4.0",
+        "owl.carousel2": "^2.2.1",
+        "prismjs": "^1.29.0"
+    },
+    "devDependencies": {
+        "@types/node": "^18.16.17",
+        "grunt": "^1.6.1",
+        "node-sass": "^9.0.0",
+        "sass": "^1.62.1"
+    }
+}
